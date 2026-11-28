@@ -13,6 +13,9 @@ const cors = require("cors");
 const db = require("./src/config/db"); //Establishes a MySQL connection
 const authRoutes = require("./src/routes/authRoutes");
 
+// Import library routes
+const libraryRoutes = require("./src/routes/libraryRoutes");
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -23,6 +26,9 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 //Register authentication routes
 app.use("/api/auth", authRoutes); ///api/auth will serve as a base path (prefix)
+
+// Register library routes
+app.use("/api/library", libraryRoutes);
 
 // Test the main API endpoint.
 app.get("/", (req, res) => {

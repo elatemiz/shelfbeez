@@ -18,6 +18,9 @@ function authenticateToken(req, res, next) {
         });
     }
 
+    // Check whether the JWT secret is loaded
+  console.log("JWT_SECRET loaded:", !!process.env.JWT_SECRET);
+
     try {
         // Verify the token.
         const decoded = jwt.verify(

@@ -234,6 +234,16 @@ editProfileForm.addEventListener("submit", async function(event) {
     }
 });
 
+// Close the edit profile modal
+closeEditProfileButton.addEventListener("click", function() {
+    editProfileModal.close();
+});
+
+// Cancel profile editing
+cancelEditProfileButton.addEventListener("click", function() {
+    editProfileModal.close();
+});
+
 
 //Profile Avatar:
 

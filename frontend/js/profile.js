@@ -423,53 +423,64 @@ cancelDeleteButton.addEventListener("click", function(){
 });
 
 
-confirmDeleteButton.addEventListener("click", function(){
-    const storedUser = localStorage.getItem("user");
-        if(!storedUser || !editingBookId) { ////editingBookId: finds the book that is open in the modal.
+confirmDeleteButton.addEventListener("click", async function() {
+
+    // Get the authentication token
+    const token = localStorage.getItem("token");
+
+    // Check whether the token and book ID exist
+    if (!token || !editingBookId) {
+        console.error("Token or book ID is missing.");
         return;
     }
 
-    const user = JSON.parse(storedUser);
+    try {
 
-    // Find the book before deleting it.
-    const deletedBook = user.books.find(function(book) {
-        return book.id === editingBookId;
-    });
+        // Send a DELETE request to the backend
+        const response = await fetch(
+            `http://localhost:3000/api/library/${encodeURIComponent(editingBookId)}`,
+            {
+                method: "DELETE",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
 
-    // Record the deletion activity.
-    if (deletedBook) {
-        if (!Array.isArray(user.activities)) {
-            user.activities = [];
+        const data = await response.json();
+
+        // Handle API errors
+        if (!response.ok) {
+            console.error("Delete book error:", data.message);
+            alert(data.message);
+            return;
         }
-    
-        user.activities.push({
-            id: Date.now(),
-            type: "deleted",
-            bookTitle: deletedBook.title,
-            bookCover: deletedBook.cover,
-            date: new Date().toISOString()
-        });
+
+        console.log("Book deleted successfully:", data);
+
+        // Close the confirmation dialog and edit modal
+        dialog.close();
+        addBookModal.style.display = "none";
+
+        // Reset the editing state
+        editingBookId = null;
+
+        // Reload the library from the backend
+        await loadUserBooks();
+
+        // Refresh the book count
+        booksCount.textContent = libraryBooks.length;
+
+        // Refresh recent activities
+        renderActivities();
+
+    } catch (error) {
+        console.error("Delete book error:", error);
+        alert("Unable to connect to the server. Please try again.");
     }
-
-    //only removes that book from the user.books list
-    user.books = user.books.filter(function(book) { 
-        return book.id !== editingBookId; 
-    });
-
-    // Save the updated user and activity list.
-    localStorage.setItem("user", JSON.stringify(user));
-
-    dialog.close();
-
-    addBookModal.style.display = "none";
-
-    editingBookId = null;
-
-    renderBooks();
-    booksCount.textContent = user.books.length; //updating the number of books
-
 });
-   
+
+
 addBookForm.addEventListener("submit", function(event) {
     event.preventDefault();
 

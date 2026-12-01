@@ -481,88 +481,70 @@ confirmDeleteButton.addEventListener("click", async function() {
 });
 
 
-addBookForm.addEventListener("submit", function(event) {
+addBookForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
+    // Get the selected status and rating
     const status = statusInput.value;
     const rating = Number(ratingInput.value);
 
-    const storedUser = localStorage.getItem("user");
+    // Get the authentication token
+    const token = localStorage.getItem("token");
 
-    if (!storedUser) {
-        console.error("No logged-in user found.");
+    // Check whether the user is logged in
+    if (!token || !editingBookId) {
+        console.error("Token or book ID is missing.");
         return;
     }
 
-    const user = JSON.parse(storedUser);
+    try {
 
-    const bookToEdit = user.books?.find(function(book) {
-        return book.id === editingBookId;
-    });
+        // Send a PUT request to update the book
+        const response = await fetch(
+            `http://localhost:3000/api/library/${encodeURIComponent(editingBookId)}`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    status: status,
+                    rating: rating
+                })
+            }
+        );
 
-    if (!bookToEdit) {
-        console.error("Book to edit was not found.");
-        return;
+        const data = await response.json();
+
+        // Handle API errors
+        if (!response.ok) {
+            console.error("Update book error:", data.message);
+            alert(data.message);
+            return;
+        }
+
+        console.log("Book updated successfully:", data);
+
+        // Close the modal
+        addBookModal.style.display = "none";
+
+        // Reset the editing state
+        editingBookId = null;
+        editBookInfo.hidden = true;
+        submitBookButton.textContent = "Save Changes";
+
+        // Reload the library from the backend
+        await loadUserBooks();
+
+        console.log("Library updated successfully.");
+
+    } catch (error) {
+        console.error("Update book error:", error);
+        alert("Unable to connect to the server. Please try again.");
     }
-
-    // Store the old values before updating.
-    const oldStatus = bookToEdit.status;
-    const oldRating = Number(bookToEdit.rating) || 0;
-
-    // Update the existing book.
-    bookToEdit.status = status;
-    bookToEdit.rating = rating;
-
-    
-    if (!Array.isArray(user.activities)) {
-        user.activities = [];
-    }
-
-    // Track status changes.
-    if (oldStatus !== status) {
-        user.activities.push({
-            id: Date.now(),
-            type: "status-updated",
-            bookTitle: bookToEdit.title,
-            bookCover: bookToEdit.cover,
-            oldStatus: oldStatus,
-            newStatus: status,
-            date: new Date().toISOString()
-        });
-    }
-
-    // Track rating changes.
-    if (oldRating !== rating) {
-        user.activities.push({
-            id: Date.now() + 1,
-            type: "rating-updated",
-            bookTitle: bookToEdit.title,
-            bookCover: bookToEdit.cover,
-            oldRating: oldRating,
-            newRating: rating,
-            date: new Date().toISOString()
-        });
-    }
-
-    // Save the updated library.
-    localStorage.setItem("user", JSON.stringify(user));
-
-    renderActivities();
-
-    // Close the modal.
-    addBookModal.style.display = "none";
-
-    // Refresh the bookshelf and book count.
-    renderBooks();
-    booksCount.textContent = user.books.length;
-
-    // Reset the editing state.
-    editingBookId = null;
-    editBookInfo.hidden = true;
-    submitBookButton.textContent = "Save Changes";
-
-    console.log("Book updated:", bookToEdit);
 });
+
 
 function renderActivities() {
 

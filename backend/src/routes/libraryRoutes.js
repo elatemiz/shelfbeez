@@ -15,6 +15,13 @@ router.post(
     libraryController.addBook
 );
 
+// Get the logged-in user's activities
+router.get(
+    "/activities",
+    authenticateToken,
+    libraryController.getActivities
+);
+
 // Update an existing book in the library
 router.put(
     "/:openLibraryKey",
@@ -35,6 +42,8 @@ router.get(
     authenticateToken,
     libraryController.getBooks
 );
+
+
 
 // Export the router
 module.exports = router;

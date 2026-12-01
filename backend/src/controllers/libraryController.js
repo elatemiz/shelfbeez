@@ -214,11 +214,39 @@ async function getBooks(req, res) {
     }
 }
 
+async function getActivities(req, res) {
+
+    try {
+
+        // Get the logged-in user's ID
+        const userId = req.user.id;
+
+        // Retrieve activities from the database
+        const activities = await libraryModel.getUserActivities(userId);
+
+        // Return the activities
+        res.status(200).json({
+            message: "Activities retrieved successfully.",
+            activities
+        });
+
+    } catch (error) {
+
+        // Handle unexpected errors
+        console.error("Get activities error:", error);
+
+        res.status(500).json({
+            message: "An error occurred while retrieving activities."
+        });
+    }
+}
+
 
 // Export the controller function
 module.exports = {
     addBook,
     updateBook,
     deleteBook,
-    getBooks
+    getBooks,
+    getActivities
 };

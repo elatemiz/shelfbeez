@@ -232,11 +232,39 @@ async function getUserBooks(userId) {
 //ORDER BY ub.added_at DESC: allows us to display the most recently added books at the top
 
 
+async function getUserActivities(userId) {
+
+    // Get all activities belonging to the user
+    const [activities] = await db.query(
+        `SELECT
+            a.id,
+            a.type,
+            a.created_at,
+            b.title AS book_title,
+            b.cover_url AS book_cover
+         FROM activities a 
+         LEFT JOIN books b ON a.book_id = b.id
+         WHERE a.user_id = ?
+         ORDER BY a.created_at DESC`,
+        [userId]
+    );
+
+    // Return the user's activities
+    return activities;
+}
+
+//activities a: Retrieves activity records
+//LEFT JOIN books b: Fetches information about the book associated with the activity
+//WHERE a.user_id = ?: Retrieves only the activities of the logged-in user
+//ORDER BY a.created_at DESC: Displays the most recent activity at the top
+
+
 // Export the model function
 module.exports = {
     addBookWithActivity,
     updateBookInLibrary,
     deleteBookFromLibrary,
-    getUserBooks
+    getUserBooks,
+    getUserActivities
 };
 

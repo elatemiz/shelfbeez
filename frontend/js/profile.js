@@ -8,6 +8,14 @@ if (!token) {
 
 let editingBookId = null;
 
+let showAllActivities = false;
+
+// Store the books retrieved from the backend
+let libraryBooks = [];
+
+// Store the activities retrieved from the backend
+let userActivities = [];
+
 const profileName = document.querySelector("#profile-name");
 const profileUsername = document.querySelector("#profile-username");
 const booksCount = document.querySelector("#books-count");
@@ -137,7 +145,6 @@ async function loadProfile() {
 
 loadProfile();
 
-let showAllActivities = false;
 
 viewAllActivitiesLink.addEventListener("click", function(event){
     event.preventDefault();
@@ -471,8 +478,8 @@ confirmDeleteButton.addEventListener("click", async function() {
         // Refresh the book count
         booksCount.textContent = libraryBooks.length;
 
-        // Refresh recent activities
-        renderActivities();
+       // Refresh recent activities from the backend
+       await loadUserActivities();
 
     } catch (error) {
         console.error("Delete book error:", error);
@@ -537,7 +544,10 @@ addBookForm.addEventListener("submit", async function(event) {
         // Reload the library from the backend
         await loadUserBooks();
 
-        console.log("Library updated successfully.");
+        // Refresh recent activities from the backend
+        await loadUserActivities();
+
+        console.log("Library and activities updated successfully.");
 
     } catch (error) {
         console.error("Update book error:", error);
@@ -546,46 +556,59 @@ addBookForm.addEventListener("submit", async function(event) {
 });
 
 
-function renderActivities() {
+async function loadUserActivities() {
 
-    const storedUser = localStorage.getItem("user");
-    const currentUser = storedUser ? JSON.parse(storedUser) : null;
+    try {
+
+        // Send a GET request to retrieve user activities.
+        const response = await fetch(
+            "http://localhost:3000/api/library/activities",
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        // Check whether the request was successful.
+        if (!response.ok) {
+            console.error("Failed to load activities:", data.message);
+            return;
+        }
+
+        // Store the activities received from the backend.
+        userActivities = data.activities;
+
+        // Display the activities.
+        renderActivities();
+
+    } catch (error) {
+
+        // Handle unexpected errors.
+        console.error("Activities loading error:", error);
+    }
+}
+
+function renderActivities() {
 
     // Clear the existing activity items.
     activityList.innerHTML = "";
 
-    // If there is no user or no activity, stop here.
-    if (!currentUser || !Array.isArray(currentUser.activities)) {
+    // Stop if there are no activities.
+    if (!Array.isArray(userActivities) || userActivities.length === 0) {
         return;
     }
 
-    // Show the three most recent book additions.
-    const allActivities = currentUser.activities
-        .filter(function(activity) {
-            return [
-                "added",
-                "deleted",
-                "status-updated",
-                "rating-updated"
-            ].includes(activity.type);
-           
-        })
-        .sort(function(a, b) {
-            return new Date(b.date) - new Date(a.date);
-        })
-        
-        const activities = showAllActivities
-            ? allActivities
-            : allActivities.slice(0, 3);
-             
-
-        const statusLabels = {
-            "want-to-read": "Want to Read",
-            "reading": "Reading",
-            "read": "Read"
-        };
+    // Show all activities or only the three most recent ones.
+    const activities = showAllActivities
+        ? userActivities
+        : userActivities.slice(0, 3);
 
     activities.forEach(function(activity) {
+
         const activityItem = document.createElement("article");
         activityItem.classList.add("activity-item");
 
@@ -594,11 +617,9 @@ function renderActivities() {
 
         const coverImage = document.createElement("img");
 
-        coverImage.src = activity.bookCover
-            ? `https://covers.openlibrary.org/b/id/${activity.bookCover}-M.jpg`
-            : "assets/images/cover_placeholder.jpg";
-
-        coverImage.alt = `${activity.bookTitle} book cover`;
+        // Use the cover URL received from the backend.
+        coverImage.src = activity.book_cover || "assets/images/cover_placeholder.jpg";
+        coverImage.alt = `${activity.book_title || "Book"} book cover`;
 
         coverContainer.appendChild(coverImage);
 
@@ -609,35 +630,32 @@ function renderActivities() {
 
         // Create the book title in bold.
         const bookTitle = document.createElement("strong");
-        bookTitle.textContent = activity.bookTitle;
+        bookTitle.textContent = activity.book_title || "Unknown Book";
 
         if (activity.type === "added") {
             activityText.append("Added ");
             activityText.appendChild(bookTitle);
             activityText.append(" to the bookshelf.");
+
         } else if (activity.type === "deleted") {
             activityText.append("Removed ");
             activityText.appendChild(bookTitle);
             activityText.append(" from the bookshelf.");
-        } else if (activity.type === "status-updated") {
-            activityText.append("Changed status of ");
+
+        } else if (activity.type === "status_updated") {
+            activityText.append("Updated the reading status of ");
             activityText.appendChild(bookTitle);
-            activityText.append(
-                ` from ${statusLabels[activity.oldStatus] || activity.oldStatus}` +
-                ` to ${statusLabels[activity.newStatus] || activity.newStatus}.`
-            );
-        } else if (activity.type === "rating-updated") {
-            activityText.append("Changed rating of ");
+            activityText.append(".");
+
+        } else if (activity.type === "rating_updated") {
+            activityText.append("Updated the rating of ");
             activityText.appendChild(bookTitle);
-            activityText.append(
-                ` from ${activity.oldRating} to ${activity.newRating} stars.`
-            );
+            activityText.append(".");
         }
-       
 
         const activityDate = document.createElement("span");
         activityDate.classList.add("activity-date");
-        activityDate.textContent = new Date(activity.date).toLocaleDateString();
+        activityDate.textContent = new Date(activity.created_at).toLocaleDateString();
 
         activityContent.appendChild(activityText);
         activityContent.appendChild(activityDate);
@@ -647,12 +665,7 @@ function renderActivities() {
 
         activityList.appendChild(activityItem);
     });
-    
 }
-
-
-// Store the books retrieved from the backend
-let libraryBooks = [];
 
 async function loadUserBooks() {
 
@@ -822,7 +835,7 @@ function renderBooks() {
 }
 
 loadUserBooks();
-renderActivities();
+loadUserActivities();
 
 
 

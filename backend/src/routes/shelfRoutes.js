@@ -35,5 +35,25 @@ router.delete(
     shelfController.deleteShelf
 );
 
+//Add a book to a shelf.
+router.post(
+    "/:shelfId/books",
+    authenticateToken,
+    shelfController.addBook
+);
+
+// Get all books inside a specific shelf.
+router.get(
+    "/:shelfId/books",
+    authenticateToken,
+    shelfController.getShelfBooks
+);
+
+// Remove a book from a specific shelf.
+router.delete(
+    "/:shelfId/books/:bookId",
+    authenticateToken,
+    shelfController.removeBook
+);
 // Export the router.
 module.exports = router;

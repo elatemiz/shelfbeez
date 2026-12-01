@@ -27,6 +27,7 @@ router.get(
     shelfController.getCommunityShelves
 );
 
+
 // Update a shelf.
 router.put(
     "/:shelfId",
@@ -39,6 +40,27 @@ router.delete(
     "/:shelfId",
     authenticateToken,
     shelfController.deleteShelf
+);
+
+// Like a shelf
+router.post(
+    "/:shelfId/like",
+    authenticateToken,
+    shelfController.likeShelf
+);
+
+// Unlike a shelf
+router.delete(
+    "/:shelfId/like",
+    authenticateToken,
+    shelfController.unlikeShelf
+);
+
+// Get shelf like information
+router.get(
+    "/:shelfId/likes",
+    authenticateToken,
+    shelfController.getShelfLikes
 );
 
 //Add a book to a shelf.
@@ -55,6 +77,7 @@ router.get(
     shelfController.getShelfBooks
 );
 
+
 // Remove a book from a specific shelf.
 router.delete(
     "/:shelfId/books/:bookId",
@@ -63,3 +86,4 @@ router.delete(
 );
 // Export the router.
 module.exports = router;
+

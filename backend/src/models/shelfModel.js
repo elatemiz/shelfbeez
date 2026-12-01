@@ -162,22 +162,35 @@ async function getPublicShelves() {
     // Retrieve public shelves, owners, and their books.
     const [shelves] = await db.query(
         `SELECT
-            s.id AS shelf_id,
-            s.name,
-            s.description,
-            s.created_at,
-            u.username,
-            u.avatar_url,
-            b.id AS book_id,
-            b.title,
-            b.author,
-            b.cover_url
-         FROM shelves s
-         JOIN users u ON s.user_id = u.id
-         LEFT JOIN shelf_books sb ON s.id = sb.shelf_id
-         LEFT JOIN books b ON sb.book_id = b.id
-         WHERE s.is_public = 1
-         ORDER BY s.created_at DESC`
+        s.id AS shelf_id,
+        s.name,
+        s.description,
+        s.created_at,
+        u.username,
+        u.avatar_url,
+        COUNT(DISTINCT sl.id) AS likeCount,
+        b.id AS book_id,
+        b.title,
+        b.author,
+        b.cover_url
+     FROM shelves s
+     JOIN users u ON s.user_id = u.id
+     LEFT JOIN shelf_likes sl ON s.id = sl.shelf_id
+     LEFT JOIN shelf_books sb ON s.id = sb.shelf_id
+     LEFT JOIN books b ON sb.book_id = b.id
+     WHERE s.is_public = 1
+     GROUP BY
+        s.id,
+        s.name,
+        s.description,
+        s.created_at,
+        u.username,
+        u.avatar_url,
+        b.id,
+        b.title,
+        b.author,
+        b.cover_url
+     ORDER BY s.created_at DESC`
     );
 
     /*JOIN users u ON s.user_id = u.id -> 
@@ -208,6 +221,7 @@ shelves.forEach((row) => {
             created_at: row.created_at,
             username: row.username,
             avatar_url: row.avatar_url,
+            likeCount: Number(row.likeCount),
             bookCount: 0,
             books: []
         });
@@ -236,6 +250,97 @@ return Array.from(shelfMap.values());
 
 }
 
+// Like a public shelf
+async function likeShelf(userId, shelfId) {
+
+    // Get shelf information
+    const [shelves] = await db.query(
+        `SELECT user_id, is_public
+         FROM shelves
+         WHERE id = ?`,
+        [shelfId]
+    );
+
+    // Check whether the shelf exists
+    if (shelves.length === 0) {
+        throw new Error("SHELF_NOT_FOUND");
+    }
+
+    const shelf = shelves[0];
+
+    // Check whether the shelf is public
+    if (!shelf.is_public) {
+        throw new Error("SHELF_NOT_PUBLIC");
+    }
+
+    // Prevent users from liking their own shelves
+    if (Number(shelf.user_id) === Number(userId)) {
+        throw new Error("CANNOT_LIKE_OWN_SHELF");
+    }
+
+    // Save the like
+    try {
+        await db.query(
+            `INSERT INTO shelf_likes (user_id, shelf_id)
+             VALUES (?, ?)`,
+            [userId, shelfId]
+        );
+    } catch (error) {
+
+        // Prevent duplicate likes
+        if (error.code === "ER_DUP_ENTRY") {
+            throw new Error("ALREADY_LIKED");
+        }
+
+        throw error;
+    }
+}
+
+// Unlike a shelf
+async function unlikeShelf(userId, shelfId) {
+
+    // Delete the user's like
+    const [result] = await db.query(
+        `DELETE FROM shelf_likes
+         WHERE user_id = ? AND shelf_id = ?`,
+        [userId, shelfId]
+    );
+
+    // Check whether a like was deleted
+    if (result.affectedRows === 0) {
+        throw new Error("LIKE_NOT_FOUND");
+    }
+}
+
+// Get shelf like information
+async function getShelfLikes(userId, shelfId) {
+
+    // Get shelf and like information
+    const [shelves] = await db.query(
+        `SELECT
+            s.id,
+            COUNT(sl.id) AS likeCount,
+            EXISTS (
+                SELECT 1
+                FROM shelf_likes
+                WHERE user_id = ?
+                AND shelf_id = s.id
+            ) AS isLikedByCurrentUser
+         FROM shelves s
+         LEFT JOIN shelf_likes sl ON s.id = sl.shelf_id
+         WHERE s.id = ?
+         AND s.is_public = 1
+         GROUP BY s.id`,
+        [userId, shelfId]
+    );
+
+    // Check whether the public shelf exists
+    if (shelves.length === 0) {
+        throw new Error("SHELF_NOT_FOUND");
+    }
+
+    return shelves[0];
+}
 
 // Export shelf model functions.
 module.exports = {
@@ -247,4 +352,7 @@ module.exports = {
     getShelfBooks,
     removeBookFromShelf,
     getPublicShelves,
+    likeShelf,
+    unlikeShelf,
+    getShelfLikes
 };

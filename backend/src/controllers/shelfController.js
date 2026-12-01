@@ -386,6 +386,123 @@ async function removeBook(req, res) {
     }
 }
 
+// Like a shelf
+async function likeShelf(req, res) {
+
+    try {
+
+        // Get user ID and shelf ID
+        const userId = req.user.id;
+        const shelfId = req.params.shelfId;
+
+        // Save the like
+        await shelfModel.likeShelf(userId, shelfId);
+
+        res.status(201).json({
+            message: "Shelf liked successfully!"
+        });
+
+    } catch (error) {
+
+        // Handle known errors
+        if (error.message === "SHELF_NOT_FOUND") {
+            return res.status(404).json({
+                message: "Shelf not found."
+            });
+        }
+
+        if (error.message === "SHELF_NOT_PUBLIC") {
+            return res.status(403).json({
+                message: "You can only like public shelves."
+            });
+        }
+
+        if (error.message === "CANNOT_LIKE_OWN_SHELF") {
+            return res.status(403).json({
+                message: "You cannot like your own shelf."
+            });
+        }
+
+        if (error.message === "ALREADY_LIKED") {
+            return res.status(409).json({
+                message: "You have already liked this shelf."
+            });
+        }
+
+        console.error("Like shelf error:", error);
+
+        res.status(500).json({
+            message: "An error occurred while liking the shelf."
+        });
+    }
+}
+
+// Unlike a shelf
+async function unlikeShelf(req, res) {
+
+    try {
+
+        // Get user ID and shelf ID
+        const userId = req.user.id;
+        const shelfId = req.params.shelfId;
+
+        // Remove the like
+        await shelfModel.unlikeShelf(userId, shelfId);
+
+        res.status(200).json({
+            message: "Shelf unliked successfully!"
+        });
+
+    } catch (error) {
+
+        // Handle missing like
+        if (error.message === "LIKE_NOT_FOUND") {
+            return res.status(404).json({
+                message: "Like not found."
+            });
+        }
+
+        console.error("Unlike shelf error:", error);
+
+        res.status(500).json({
+            message: "An error occurred while unliking the shelf."
+        });
+    }
+}
+
+// Get shelf like information
+async function getShelfLikes(req, res) {
+
+    try {
+
+        // Get user ID and shelf ID
+        const userId = req.user.id;
+        const shelfId = req.params.shelfId;
+
+        // Get like information
+        const likes = await shelfModel.getShelfLikes(userId, shelfId);
+
+        res.status(200).json({
+            message: "Shelf likes retrieved successfully!",
+            likes
+        });
+
+    } catch (error) {
+
+        // Handle missing shelf
+        if (error.message === "SHELF_NOT_FOUND") {
+            return res.status(404).json({
+                message: "Public shelf not found."
+            });
+        }
+
+        console.error("Get shelf likes error:", error);
+
+        res.status(500).json({
+            message: "An error occurred while retrieving shelf likes."
+        });
+    }
+}
 
 
 // Export controller functions.
@@ -397,5 +514,8 @@ module.exports = {
     addBook,
     getShelfBooks,
     getCommunityShelves,
-    removeBook
+    removeBook,
+    likeShelf,
+    unlikeShelf,
+    getShelfLikes
 };

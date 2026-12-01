@@ -16,6 +16,9 @@ const authRoutes = require("./src/routes/authRoutes");
 // Import library routes
 const libraryRoutes = require("./src/routes/libraryRoutes");
 
+// Import shelves routes
+const shelfRoutes = require("./src/routes/shelfRoutes");
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -29,6 +32,10 @@ app.use("/api/auth", authRoutes); ///api/auth will serve as a base path (prefix)
 
 // Register library routes
 app.use("/api/library", libraryRoutes);
+
+// Shelves routes
+app.use("/api/shelves", shelfRoutes);
+
 
 // Test the main API endpoint.
 app.get("/", (req, res) => {

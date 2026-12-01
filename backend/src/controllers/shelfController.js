@@ -306,6 +306,30 @@ async function getShelfBooks(req, res) {
     }
 }
 
+// Get all public shelves from the community.
+async function getCommunityShelves(req, res) {
+
+    try {
+
+        // Retrieve all public shelves.
+        const shelves = await shelfModel.getPublicShelves();
+
+        // Return the community shelves.
+        res.status(200).json({
+            message: "Community shelves retrieved successfully!",
+            shelves
+        });
+
+    } catch (error) {
+
+        console.error("Get community shelves error:", error);
+
+        res.status(500).json({
+            message: "Server error while retrieving community shelves."
+        });
+    }
+}
+
 // Remove a book from a specific shelf.
 async function removeBook(req, res) {
 
@@ -372,5 +396,6 @@ module.exports = {
     deleteShelf,
     addBook,
     getShelfBooks,
+    getCommunityShelves,
     removeBook
 };

@@ -21,6 +21,12 @@ router.get(
     shelfController.getShelves
 );
 
+// Get all public shelves from the community.
+router.get(
+    "/community",
+    shelfController.getCommunityShelves
+);
+
 // Update a shelf.
 router.put(
     "/:shelfId",

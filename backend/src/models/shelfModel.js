@@ -156,6 +156,86 @@ async function removeBookFromShelf(userId, shelfId, bookId) {
     return result.affectedRows;
 }
 
+// Get all public shelves with their books.
+async function getPublicShelves() {
+
+    // Retrieve public shelves, owners, and their books.
+    const [shelves] = await db.query(
+        `SELECT
+            s.id AS shelf_id,
+            s.name,
+            s.description,
+            s.created_at,
+            u.username,
+            u.avatar_url,
+            b.id AS book_id,
+            b.title,
+            b.author,
+            b.cover_url
+         FROM shelves s
+         JOIN users u ON s.user_id = u.id
+         LEFT JOIN shelf_books sb ON s.id = sb.shelf_id
+         LEFT JOIN books b ON sb.book_id = b.id
+         WHERE s.is_public = 1
+         ORDER BY s.created_at DESC`
+    );
+
+    /*JOIN users u ON s.user_id = u.id -> 
+    - `user_id` from the `shelves` table
+    - `id` from the `users` table
+    When these two values ​​match, we can identify the owner of the shelf.*/
+
+    /*LEFT JOIN shelf_books sb ON s.id = sb.shelf_id -> `ON s.id = sb.shelf_id` means that the shelf's ID must match the shelf ID in the junction table */
+
+    /*LEFT JOIN books b ON sb.book_id = b.id 
+    ->allows us to retrieve the book's title, author, and cover image*/
+
+// Organize books under their corresponding shelves.
+// creating a Map to store shelves by their IDs.
+const shelfMap = new Map();
+
+shelves.forEach((row) => {
+
+    // Check whether this shelf already exists in the map.
+    if (!shelfMap.has(row.shelf_id)) {
+
+        //If the shelf does not exist yet, create it:
+
+        shelfMap.set(row.shelf_id, {
+            id: row.shelf_id,
+            name: row.name,
+            description: row.description,
+            created_at: row.created_at,
+            username: row.username,
+            avatar_url: row.avatar_url,
+            bookCount: 0,
+            books: []
+        });
+    }
+
+    // Add the book if the shelf contains one.
+    if (row.book_id !== null) {
+
+        const shelf = shelfMap.get(row.shelf_id);
+
+        //add the book information to the books array of the relevant shelf:
+
+        shelf.books.push({
+            id: row.book_id,
+            title: row.title,
+            author: row.author,
+            cover_url: row.cover_url
+        });
+
+        shelf.bookCount++;
+    }
+});
+
+// Convert the map values into an array.
+return Array.from(shelfMap.values());
+
+}
+
 
 // Export shelf model functions.
 module.exports = {
@@ -165,5 +245,6 @@ module.exports = {
     deleteShelf,
     addBookToShelf,
     getShelfBooks,
-    removeBookFromShelf
+    removeBookFromShelf,
+    getPublicShelves,
 };

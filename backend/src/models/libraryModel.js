@@ -21,9 +21,7 @@ async function addBookWithActivity(userId, book, status, rating) {
                 book.id,
                 book.title,
                 book.author || "Unknown Author",
-                book.cover
-                    ? `https://covers.openlibrary.org/b/id/${book.cover}-L.jpg`
-                    : null
+                book.coverUrl || null
             ]
         );
 

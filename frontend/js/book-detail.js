@@ -43,47 +43,62 @@ if (storedUser){
     user = JSON.parse(storedUser);
 }
 
-saveBookBtn.addEventListener("click", function() {
 
+saveBookBtn.addEventListener("click", async function() {
+
+    // Get the selected book status and rating
     const selectedStatus = bookStatus.value;
     const selectedRating = Number(bookRating.value);
 
-    if (existingBook) {
+    // Get the authentication token
+    const token = localStorage.getItem("token");
 
-        existingBook.status = selectedStatus;
-        existingBook.rating = selectedRating;
-
-        console.log("Existing book updated:", existingBook);
-
-    } else {
-
-        bookToSave.status = selectedStatus;
-        bookToSave.rating = selectedRating;
-
-        user.books.push(bookToSave);
-
-        console.log("New book added:", bookToSave);
-
-        if (!user.activities) {
-            user.activities = [];
-        }
-
-        const userActivities = {
-            id: Date.now(),
-            type: "added",
-            bookTitle: bookToSave.title,
-            bookCover: bookToSave.cover,
-            date: new Date().toISOString()
-            
+    // Check whether the user is logged in
+    if (!token) {
+        alert("Please log in to add books to your library.");
+        window.location.href = "login.html";
+        return;
     }
 
-    user.activities.push(userActivities);
-}
+    // Send the book to the backend API
+    try {
+        const response = await fetch("http://localhost:3000/api/library", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                book: {
+                    id: bookToSave.id,
+                    title: bookToSave.title,
+                    author: bookToSave.author,
+                    coverUrl: bookToSave.cover
+                        ? `https://covers.openlibrary.org/b/id/${bookToSave.cover}-M.jpg`
+                        : null
+                },
+                status: selectedStatus,
+                rating: selectedRating
+            })
+        });
 
-    localStorage.setItem("user", JSON.stringify(user));
+        const data = await response.json();
 
-    console.log("User books:", user.books);
-}); 
+        // Handle API errors
+        if (!response.ok) {
+            alert(data.message);
+            return;
+        }
+
+        console.log("Book added successfully:", data);
+        alert("Book added to your library!");
+
+    } catch (error) {
+        console.error("Add book error:", error);
+        alert("Unable to connect to the server. Please try again.");
+    }
+});
+
    
 //get book details
 

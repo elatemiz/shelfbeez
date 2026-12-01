@@ -657,9 +657,66 @@ function renderActivities() {
     
 }
 
+
+// Store the books retrieved from the backend
+let libraryBooks = [];
+
+async function loadUserBooks() {
+
+    // Get the authentication token
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        console.error("No authentication token found.");
+        window.location.href = "login.html";
+        return;
+    }
+
+    try {
+        // Fetch the user's library from the backend
+        const response = await fetch("http://localhost:3000/api/library", {
+            method: "GET",
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            console.error("Unable to load books:", data.message);
+            return;
+        }
+
+        // Convert backend book fields to the frontend book format
+        libraryBooks = data.books.map(function(book) {
+            return {
+                id: book.openlibrary_key,
+                title: book.title,
+                author: book.author,
+                cover: book.cover_url,
+                status: book.status,
+                rating: book.rating || 0
+            };
+        });
+
+        console.log("Books loaded from backend:", libraryBooks);
+
+        // Render the retrieved books
+        renderBooks();
+
+        // Update the total book count
+        booksCount.textContent = libraryBooks.length;
+
+    } catch (error) {
+        console.error("Error loading library:", error);
+    }
+}
+
+
 function renderBooks() {
-    const storedUser = localStorage.getItem("user");
-    const user = storedUser ? JSON.parse(storedUser) : null;
+    // Use the books loaded from the backend
+    const books = libraryBooks;
 
     const bookshelves = document.querySelectorAll(".books");
 
@@ -668,7 +725,7 @@ function renderBooks() {
         shelf.innerHTML = "";
     });
 
-    if (!user || !user.books) {
+    if (!books.length) {
         return;
     }
 
@@ -676,7 +733,7 @@ function renderBooks() {
     const booksPerShelf = 20;
 
     // Place each book into a shelf container.
-    user.books.forEach(function(book, index) {
+    books.forEach(function(book, index) {
         
         console.log("Book title:", book.title);
         console.log("Cover value:", book.cover);
@@ -771,7 +828,7 @@ function renderBooks() {
     });
 }
 
-renderBooks();
+loadUserBooks();
 renderActivities();
 
 

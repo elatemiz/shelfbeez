@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Community | ShelfBeez</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/community.css">
+</head>
+
+<body>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="navbar">
+        <div class="container">
+
+            <a href="index.html" class="logo">
+                ShelfBeez
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="books.html">Books</a>
+                <a href="community.html" class="active">Community</a>
+            </nav>
+
+            <div class="nav-actions" id="nav-actions">
+                <!-- Navigation buttons will be rendered with JavaScript -->
+            </div>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- ==================== COMMUNITY HEADER ==================== -->
+        <section class="community-hero">
+
+            <div class="container">
+
+                <p class="section-label">SHELFBEEZ COMMUNITY</p>
+
+                <h1>Discover book lovers and their shelves.</h1>
+
+                <p>
+                    Explore reading collections created by other readers
+                    and find inspiration for your next read.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================== COMMUNITY CONTENT ==================== -->
+        <section class="community-content">
+
+            <div class="container">
+
+                <!-- Community navigation tabs -->
+                <div class="community-tabs">
+
+                    <button class="community-tab active" data-tab="discover">
+                        Discover
+                    </button>
+
+                    <button class="community-tab" data-tab="following">
+                        Following
+                    </button>
+
+                </div>
+
+
+                <!-- Discover section -->
+                <section id="discover-section" class="community-tab-content">
+
+                    <div class="section-header">
+
+                        <div>
+                            <p class="section-label">EXPLORE</p>
+                            <h2>Popular Shelves</h2>
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="shelves-grid"
+                        id="community-shelves-grid">
+
+                        <!-- Shelves will be rendered with JavaScript -->
+
+                    </div>
+
+                </section>
+
+
+                <!-- Following section -->
+                <section
+                    id="following-section"
+                    class="community-tab-content"
+                    hidden>
+
+                    <div class="section-header">
+
+                        <div>
+                            <p class="section-label">YOUR COMMUNITY</p>
+                            <h2>Following</h2>
+                        </div>
+
+                    </div>
+
+                    <div id="following-content">
+
+                        <p>
+                            Follow other readers to see their latest activities.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/community.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1151 @@
+/* ==================================================
+   PROFILE PAGE
+================================================== */
+
+.profile-page {
+    min-height: calc(100vh - 80px);
+    padding: 60px 7% 80px;
+}
+
+/* ==================================================
+   PROFILE HEADER
+================================================== */
+
+.profile-header {
+    max-width: 1100px;
+    margin: 0 auto 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 30px 35px;
+
+    background-color: var(--surface);
+    border-radius: 15px;
+
+    box-shadow:
+        0 8px 20px rgba(80, 60, 40, 0.10);
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+/* Profile Avatar */
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    background-color: var(--background);
+
+    border: 4px solid var(--accent);
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* Profile Details */
+
+.profile-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.profile-username {
+    margin: 0;
+    color: var(--primary);
+
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.profile-handle {
+    margin-top: 4px;
+    color: var(--accent);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.profile-bio {
+    margin: 0;
+
+    color: var(--text);
+    font-family: "Epilogue";
+    font-size: 15px;
+}
+
+/* Profile Stats */
+
+.profile-stats {
+    display: flex;
+    gap: 25px;
+
+    margin-top: 8px;
+}
+
+.profile-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+.stat-number {
+    color: var(--primary);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.stat-label {
+    color: var(--accent);
+    font-size: 13px;
+}
+
+
+/* Edit Profile Button */
+
+.edit-profile-btn {
+    padding: 10px 20px;
+
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+
+    background-color: transparent;
+    color: var(--primary);
+
+    font-family: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+.edit-profile-btn:hover {
+    background-color: var(--accent);
+    color: var(--background);
+}
+
+
+/* ==================================================
+   PROFILE LIBRARY
+================================================== */
+
+
+.profile-library {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+}
+
+
+/* Library Header */
+
+.library-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 35px;
+}
+
+.library-header h2 {
+    margin: 0 0 5px;
+
+    color: var(--primary);
+
+    font-size: 26px;
+}
+
+.library-header p {
+    margin: 0;
+
+    color: var(--accent);
+    font-family: "Epilogue";
+
+    font-size: 14px;
+}
+
+
+/* Add Book Button */
+
+.add-book-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.add-book-btn {
+    padding: 10px 18px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: var(--primary);
+    color: var(--background);
+
+    font-family: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.add-book-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 5px 12px rgba(80, 60, 40, 0.18);
+}
+
+.add-book-modal-content {
+    position: relative;
+
+    width: min(90%, 380px);
+    max-height: 85vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+
+    padding: 32px 30px 26px;
+
+    background-color: #EBE3D5;
+    color: #776B5D;
+
+    border: 1px solid #B0A695;
+    border-radius: 6px;
+
+    box-shadow: 0 15px 40px rgba(45, 32, 20, 0.25);
+}
+
+.add-book-modal-content h2 {
+    margin: 0 0 22px;
+    color: #5F4933;
+    font-family: "Epilogue", Georgia, serif;
+    font-size: 25px;
+    text-align: center;
+}
+
+.close-book-modal {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    color: #776B5D;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close-book-modal:hover {
+    opacity: 0.7;
+}
+
+
+
+/* ==================================================
+   PROFILE BOOKSHELF WRAPPER
+================================================== */
+
+.profile-bookshelf-wrapper {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+}
+
+
+/* ==================================================
+   TWO BOOKSHELVES
+================================================== */
+
+.profile-bookshelves {
+    display: flex;
+    align-items: stretch;
+
+    width: 100%;
+    max-width: 1000px;
+
+    filter:
+        drop-shadow(0 15px 20px rgba(80, 60, 40, 0.18));
+}
+
+
+/* ==================================================
+   INDIVIDUAL PROFILE BOOKSHELF
+================================================== */
+
+.profile-bookshelf {
+    position: relative;
+
+    flex: 1;
+    min-width: 0;
+
+    height: 600px;
+
+    padding: 15px 18px 20px;
+
+    background-color: #725c42;
+
+    box-sizing: border-box;
+
+    overflow: visible;
+}
+
+
+/*
+   Remove rounded corners from the middle.
+   The two shelves should look like one large bookshelf.
+*/
+
+.profile-bookshelf:first-child {
+    border-radius: 5px 0 0 5px;
+}
+
+.profile-bookshelf:last-child {
+    border-radius: 0 5px 5px 0;
+}
+
+
+/* ==================================================
+   BOOKSHELF TOP
+================================================== */
+
+.profile-bookshelf .bookshelf-top {
+    position: absolute;
+
+    top: -8px;
+    left: -8px;
+
+    width: calc(100% + 16px);
+    height: 18px;
+
+    background-color: #634d36;
+
+    border-radius: 4px;
+
+    z-index: 5;
+}
+
+
+/* ==================================================
+   SHELF ROW
+================================================== */
+
+.profile-bookshelf .shelf-row {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    min-width: 0;
+    height: 130px;
+
+    display: flex;
+    align-items: flex-end;
+
+    padding: 10px 11px 12px;
+
+    background-color: #80694b;
+
+    border-bottom: 12px solid #5f4933;
+
+    box-sizing: border-box;
+
+   /* overflow: hidden;*/
+   overflow: visible;
+}
+
+
+/* Shelf Shadow */
+
+.profile-bookshelf .shelf-row::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 12px;
+
+    background-color: rgba(45, 32, 20, 0.12);
+}
+
+.profile-bookshelf .shelf-row:hover {
+    z-index: 10;
+}
+
+
+/* ==================================================
+   BOOK CONTAINER
+================================================== */
+
+
+.profile-bookshelf .books {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 5px;
+    overflow: visible;
+    padding-bottom: 0;
+    margin-bottom: -12px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+}
+
+
+
+/* ==================================================
+   BOOKSHELF BOTTOM
+================================================== */
+
+.profile-bookshelf .bookshelf-bottom {
+    position: absolute;
+
+    bottom: -8px;
+    left: -8px;
+
+    width: calc(100% + 16px);
+    height: 18px;
+
+    background-color: #634d36;
+
+    border-radius: 4px;
+
+    z-index: 5;
+}
+
+
+/* ==================================================
+   BOOK
+================================================== */
+
+/* 3D book on the shelf */
+.profile-bookshelf .book {
+    position: relative;
+    overflow: visible;
+    flex: 0 0 auto;
+    width: 22px;
+    height: 105px;
+    margin-right: -5px;
+    cursor: pointer;
+
+    transform-origin: bottom center;
+    transform-style: preserve-3d;
+
+    transition:
+        transform 0.3s ease,
+        margin 0.3s ease;
+
+    z-index: 1;
+}
+
+/* Front cover */
+.profile-bookshelf .book .book-cover {
+    position: absolute;
+    display: block;
+
+    left: 0;
+    bottom: 0;
+
+    width: 22px;
+    height: 105px;
+
+    object-fit: cover;
+    object-position: center;
+
+    border: 1px solid rgba(45, 32, 20, 0.2);
+    border-radius: 2px 2px 0 0;
+
+    box-shadow: 2px 0 3px rgba(45, 32, 20, 0.18);
+    z-index: 2;
+
+    transition:
+        width 0.3s ease,
+        height 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Subtle 3D shading along the book spine */
+.profile-bookshelf .book-spine {
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    width: 3px;
+    height: 103px;
+    background: linear-gradient(
+        to right,
+        rgba(35, 23, 14, 0.55),
+        rgba(35, 23, 14, 0.18),
+        rgba(255, 255, 255, 0.22)
+    );
+    border-radius: 2px 0 0 0;
+    box-shadow: 1px 0 2px rgba(35, 23, 14, 0.18);
+    z-index: 3;
+    pointer-events: none;
+}
+
+
+
+/* Hover: lift and reveal the front cover */
+.profile-bookshelf .book:hover {
+    transform:rotateY(-8deg) scale(1.04); /*translate: for which direction, rotate: for 3D effect, scale: for how big */
+    margin-right: 12px;
+    z-index: 100;
+}
+
+
+/* ==================================================
+   PROFILE ACTIVITY
+================================================== */
+
+.profile-activity {
+    max-width: 1000px;
+
+    margin: 70px auto 0;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    margin: 0;
+
+    color: var(--primary);
+
+    font-size: 24px;
+}
+
+.section-header a {
+    color: var(--secondary);
+
+    font-size: 14px;
+
+    text-decoration: none;
+}
+
+.section-header a:hover {
+    color: var(--primary);
+}
+
+
+/* Activity List */
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 15px 18px;
+
+    background-color: var(--surface);
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 4px 12px rgba(80, 60, 40, 0.08);
+}
+
+
+/* Activity Book */
+
+.activity-book-cover {
+    width: 45px;
+    height: 65px;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+
+    border-radius: 3px;
+}
+
+.activity-book-cover img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* Activity Content */
+
+.activity-content p {
+    margin: 0 0 5px;
+
+    color: var(--text);
+
+    font-size: 14px;
+}
+
+.activity-content strong {
+    color: var(--primary);
+}
+
+.activity-date {
+    color: var(--secondary);
+
+    font-size: 12px;
+}
+
+
+/*Error Message*/
+
+.error-message {
+    margin-top: 4px 0 0;
+    font-size: 13px;
+    color: #b85c5c;
+}
+
+.profile-bookshelf .books {
+    position: relative;
+    z-index: 2;
+    overflow: visible;
+}
+
+
+/*edit book detils*/
+
+
+/* Book information */
+.edit-book-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 26px;
+    text-align: center;
+}
+
+.edit-book-info[hidden] {
+    display: none;
+}
+
+.edit-book-info img {
+    display: block;
+    width: 120px;
+    height: 178px;
+    object-fit: cover;
+    border-radius: 2px;
+    box-shadow: 3px 5px 12px rgba(45, 32, 20, 0.18);
+    margin-bottom: 10px;
+}
+
+.edit-book-details h3 {
+    margin: 0 0 7px;
+    color: #5F4933;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.edit-book-details p {
+    margin: 0;
+    color: #776B5D;
+    font-family: "Lato", sans-serif;
+    font-size: 14px;
+    font-style: italic;
+}
+
+
+/* Book modal form */
+.add-book-modal-content #add-book-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.add-book-modal-content #add-book-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 0;
+}
+
+.add-book-modal-content #add-book-form label {
+    color: var(--primary);
+    font-family: "Epilogue", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+
+/* Status and Rating dropdowns */
+.add-book-modal-content #add-book-form select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #C8BBA8;
+    border-radius: 4px;
+    background-color: #F3EEEA;
+    color: #776B5D;
+    font-family: "Lato", sans-serif;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.add-book-modal-content #add-book-form select:focus {
+    border-color: #776B5D;
+}
+
+/* Modal buttons */
+.add-book-modal-content .modal-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 2px;
+}
+
+.add-book-modal-content .add-book-btn {
+    order: 1;
+}
+
+.add-book-modal-content .delete-book-btn {
+    order: 2;
+}
+
+/* Primary action */
+.add-book-modal-content .add-book-btn {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #776B5D;
+    border-radius: 4px;
+    background-color: var(--primary) ;
+    color: #F3EEEA;
+    font-family: "Lato", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.add-book-modal-content .add-book-btn:hover {
+    background-color: #776B5D;
+}
+
+/* Subtle delete action */
+.add-book-modal-content .delete-book-btn {
+    padding: 2px 4px;
+    border: none;
+    background: transparent;
+    color: #958575;
+    font-family: "Lato", sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.add-book-modal-content .delete-book-btn:hover {
+    color: #8B4540;
+    text-decoration: underline;
+}
+
+/*Confirm delete window*/
+
+#delete-dialog {
+    width: 320px;
+    max-width: calc(100% - 40px);
+    padding: 28px;
+    box-sizing: border-box;
+
+    background-color: #F3EEEA;
+    font-family: "Epilogue";
+    font-weight: 450;
+    color: #413d37;
+
+    border: 1px solid #B0A695;
+    border-radius: 12px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+
+    margin: auto;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#cancel-delete,
+#confirm-delete {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#cancel-delete {
+    background-color: #EBE3D5;
+    color: #776B5D;
+    border: 1px solid #B0A695;
+}
+
+#cancel-delete:hover {
+    background-color: #B0A695;
+}
+
+#confirm-delete {
+    background-color: #776B5D;
+    color: #F3EEEA;
+    border: 1px solid #776B5D;
+}
+
+#confirm-delete:hover {
+    background-color: #574c41f6;
+}
+
+
+#delete-dialog::backdrop {
+    background-color: rgba(40, 30, 20, 0.45);
+}
+
+
+/* Edit Profile Modal */
+#edit-profile-modal {
+    width: min(90%, 520px);
+    max-width: 520px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 32px;
+    border: 1px solid rgba(119, 107, 93, 0.15);
+    border-radius: 18px;
+    background-color: var(--background);
+    color: var(--text);
+    box-shadow: 0 16px 50px rgba(65, 52, 40, 0.18);
+    margin: auto;
+}
+
+#edit-profile-modal::backdrop {
+    background: rgba(45, 38, 32, 0.48);
+    backdrop-filter: blur(4px);
+}
+
+/* Modal Header */
+.edit-profile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.edit-profile-header h2 {
+    margin: 0;
+    font-family: "Epilogue", serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+#close-edit-profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--primary);
+    font-size: 1.6rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+#close-edit-profile:hover {
+    background: var(--secondary);
+    transform: rotate(90deg);
+}
+
+/* Form Layout */
+#edit-profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#edit-profile-form label {
+    margin-top: 8px;
+    font-family: "Epilogue";
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+#edit-profile-form input,
+#edit-profile-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid rgba(119, 107, 93, 0.25);
+    border-radius: 10px;
+    outline: none;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background-color 0.2s ease;
+}
+
+#edit-profile-form input:focus,
+#edit-profile-form textarea:focus {
+    border-color: var(--primary);
+    background: #fffdf9;
+    box-shadow: 0 0 0 3px rgba(119, 107, 93, 0.12);
+}
+
+#edit-profile-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#edit-profile-form input::placeholder,
+#edit-profile-form textarea::placeholder {
+    color: #9b9083;
+}
+
+/* Action Buttons */
+.edit-profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.edit-profile-actions button {
+    padding: 11px 20px;
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    font-family: "Lato";
+    font-size: 0.9rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease;
+}
+
+#cancel-edit-profile {
+    background: transparent;
+    color: var(--primary);
+}
+
+#cancel-edit-profile:hover {
+    background: var(--surface);
+}
+
+.edit-profile-actions button[type="submit"] {
+    background: var(--primary);
+    color: var(--background);
+}
+
+.edit-profile-actions button[type="submit"]:hover {
+    background: #625749;
+    
+}
+
+/*Profile Avatar Modal*/
+
+.profile-avatar {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.profile-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+
+.change-avatar-btn {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--background);
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--background);
+    font-size: 17px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.change-avatar-btn:hover {
+    transform: scale(1.1);
+}
+
+#avatar-modal {
+    width: min(90%, 400px);
+    padding: 30px;
+    border: none;
+    border-radius: 18px;
+    background: var(--background);
+    color: var(--primary);
+    text-align: center;
+    margin: auto;
+}
+
+#avatar-modal::backdrop {
+    background: rgba(45, 38, 32, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+.avatar-modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.avatar-modal-content h2 {
+    font-family: "Epilogue", serif;
+    margin-bottom: 24px;
+}
+
+#large-avatar-img {
+    display: block;
+    width: 240px;
+    height: 240px;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    margin: 0 auto;
+}
+
+#close-avatar-modal {
+    position: absolute;
+    top: -15px;
+    right: -10px;
+    border: none;
+    background: transparent;
+    color: var(--primary);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.avatar-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.avatar-actions button {
+    padding: 11px 18px;
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    background: var(--primary);
+    color: var(--background);
+    font: inherit;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.avatar-actions button:hover {
+    background: #625749;
+    transform: translateY(-2px);
+}
+
+#remove-avatar-btn {
+    background: transparent;
+    color: var(--primary);
+}
+
+#remove-avatar-btn:hover {
+    background: var(--surface);
+}
+
+.profile-bookshelf .book:hover .book-cover {
+    width: auto !important;
+    height: 170px !important;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    left: 50%;
+    transform: translateX(-50%);
+
+    object-fit: contain;
+    object-position: bottom center;
+
+    border-radius: 4px;
+    box-shadow: 0 8px 18px rgba(45, 32, 20, 0.3);
+
+    z-index: 999;
+}

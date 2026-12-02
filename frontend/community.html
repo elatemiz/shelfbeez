@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,10 +10,20 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/community.css">
+    <link rel="stylesheet" href="css/home.css">
 </head>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+    </style>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+    </style>
 
 <body>
 
+    
     <!-- ==================== NAVBAR ==================== -->
     <header class="navbar">
         <div class="container">
@@ -24,112 +35,108 @@
             <nav class="nav-links">
                 <a href="index.html">Home</a>
                 <a href="books.html">Books</a>
-                <a href="community.html" class="active">Community</a>
+                <a href="community.html">Community</a>
             </nav>
 
             <div class="nav-actions" id="nav-actions">
-                <!-- Navigation buttons will be rendered with JavaScript -->
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="register.html" class="register-btn">Sign Up</a>
             </div>
 
         </div>
-    </header>
+    </header> 
+   
 
 
-    <main>
+    <!-- Community Main Content -->
+    <main class="community-page">
 
-        <!-- ==================== COMMUNITY HEADER ==================== -->
-        <section class="community-hero">
-
+        <!-- Community Header -->
+        <section class="community-header">
             <div class="container">
-
                 <p class="section-label">SHELFBEEZ COMMUNITY</p>
-
-                <h1>Discover book lovers and their shelves.</h1>
-
+                <h1>Find The Shelves That Inspire You</h1>
                 <p>
-                    Explore reading collections created by other readers
-                    and find inspiration for your next read.
+                    Explore personalized shelves
+                    and expand your world of books with fellow readers.
                 </p>
-
             </div>
-
         </section>
 
 
-        <!-- ==================== COMMUNITY CONTENT ==================== -->
+        <!-- Community Tabs and Content -->
         <section class="community-content">
-
             <div class="container">
 
-                <!-- Community navigation tabs -->
                 <div class="community-tabs">
-
-                    <button class="community-tab active" data-tab="discover">
+                    <button class="community-tab active"
+                            data-tab="discover">
                         Discover
                     </button>
 
-                    <button class="community-tab" data-tab="following">
+                    <button class="community-tab"
+                            data-tab="following">
                         Following
                     </button>
-
                 </div>
 
 
-                <!-- Discover section -->
-                <section id="discover-section" class="community-tab-content">
+                <!-- Discover Tab -->
+                <div class="community-tab-content active"
+                     id="discover-content">
 
                     <div class="section-header">
-
                         <div>
                             <p class="section-label">EXPLORE</p>
                             <h2>Popular Shelves</h2>
                         </div>
-
                     </div>
 
-                    <div
-                        class="shelves-grid"
-                        id="community-shelves-grid">
-
-                        <!-- Shelves will be rendered with JavaScript -->
-
+                    <div class="shelves-grid"
+                         id="community-shelves-grid">
+                        <!-- Public shelves will be rendered here -->
                     </div>
 
-                </section>
+                </div>
 
 
-                <!-- Following section -->
-                <section
-                    id="following-section"
-                    class="community-tab-content"
-                    hidden>
+                <!-- Following Tab -->
+                <div class="community-tab-content"
+                     id="following-content">
 
                     <div class="section-header">
-
                         <div>
                             <p class="section-label">YOUR COMMUNITY</p>
                             <h2>Following</h2>
                         </div>
-
                     </div>
 
-                    <div id="following-content">
-
-                        <p>
-                            Follow other readers to see their latest activities.
-                        </p>
-
+                    <div id="following-activities">
+                        <!-- Following activities will be rendered here -->
                     </div>
 
-                </section>
+                </div>
 
             </div>
-
         </section>
 
     </main>
 
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ShelfBeez. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="js/main.js"></script>
     <script src="js/community.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
 
 </body>
 </html>
+

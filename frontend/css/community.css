@@ -1,0 +1,123 @@
+
+/* ==================================================
+   1. COMMUNITY HEADER
+   ================================================== */
+
+   .community-header {
+    padding: 75px 0 65px;
+    text-align: center;
+    background-color: var(--surface);
+}
+
+.community-header .section-label {
+    margin-bottom: 14px;
+    color: var(--accent);
+    font-family: "Epilogue", sans-serif;
+}
+
+.community-header h1 {
+    margin-bottom: 16px;
+    color: var(--primary);
+    font-family: "Fraunces", serif;
+    font-size: 2.8rem;
+    font-weight: 600;
+}
+
+.community-header p:not(.section-label) {
+    max-width: 550px;
+    margin: 0 auto;
+    color: var(--text);
+    font-family: "Epilogue", sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+
+/* ==================================================
+   2. COMMUNITY CONTENT
+   ================================================== */
+
+.community-content {
+    padding: 55px 0 80px;
+    min-height: 500px;
+}
+
+
+/* ==================================================
+   3. COMMUNITY TABS
+   ================================================== */
+
+.community-tabs {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--secondary);
+}
+
+.community-tab {
+    position: relative;
+    padding: 12px 4px;
+    border: none;
+    background: transparent;
+    color: var(--secondary);
+    font-family: "Epilogue", sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.community-tab:hover {
+    color: var(--primary);
+}
+
+.community-tab.active {
+    color: var(--primary);
+}
+
+.community-tab.active::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    border-radius: 3px;
+    background-color: var(--accent);
+}
+
+
+/* ==================================================
+   4. COMMUNITY TAB CONTENT
+   ================================================== */
+
+.community-tab-content {
+    display: none;
+}
+
+.community-tab-content.active {
+    display: block;
+}
+
+
+/* ==================================================
+   5. COMMUNITY SHELVES
+   ================================================== */
+
+#community-shelves-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+
+/* ==================================================
+   6. FOLLOWING CONTENT
+   ================================================== */
+
+#following-activities {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+

@@ -1,6 +1,8 @@
 const express = require("express");
 const router = express.Router();
 
+const optionalAuth = require("../middleware/optionalAuth");
+
 // Import the shelf controller.
 const shelfController = require("../controllers/shelfController");
 
@@ -24,6 +26,7 @@ router.get(
 // Get all public shelves from the community.
 router.get(
     "/community",
+    optionalAuth,
     shelfController.getCommunityShelves
 );
 

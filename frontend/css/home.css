@@ -467,3 +467,48 @@
     font-size: 14px;
     color: var(--secondary);
 }
+
+/* SHELF LIKE BUTTON */
+
+.shelf-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+    padding: 10px 5px 0;
+    border-top: 1px solid rgba(235, 227, 213, 0.2);
+}
+
+.shelf-like-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border: none;
+    background: transparent;
+    color: var(--background);
+    cursor: pointer;
+}
+
+/* Heart Icon */
+.like-icon {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.8;
+    transition: fill 0.3s ease, color 0.3s ease;
+}
+
+.shelf-like-btn.liked .like-icon {
+    fill: #E9A0A0;
+    color: #E9A0A0;
+}
+
+.shelf-like-btn:hover .like-icon {
+    color: #E9A0A0;
+    transform: scale(1.15);
+}
+
+/* Like Count */
+.like-count {
+    font-family: "Epilogue", sans-serif;
+    font-size: 0.9rem;
+    color: var(--background);
+}

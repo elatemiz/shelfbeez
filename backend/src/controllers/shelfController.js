@@ -310,9 +310,12 @@ async function getShelfBooks(req, res) {
 async function getCommunityShelves(req, res) {
 
     try {
+         
+        // Get the current user's ID if authenticated.
+        const userId = req.user ? req.user.id : null;
 
-        // Retrieve all public shelves.
-        const shelves = await shelfModel.getPublicShelves();
+        // Retrieve public shelves.
+        const shelves = await shelfModel.getPublicShelves(userId);
 
         // Return the community shelves.
         res.status(200).json({

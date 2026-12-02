@@ -157,7 +157,7 @@ async function removeBookFromShelf(userId, shelfId, bookId) {
 }
 
 // Get all public shelves with their books.
-async function getPublicShelves() {
+async function getPublicShelves(userId) {
 
     // Retrieve public shelves, owners, and their books.
     const [shelves] = await db.query(
@@ -168,6 +168,15 @@ async function getPublicShelves() {
         s.created_at,
         u.username,
         u.avatar_url,
+CASE
+    WHEN ? IS NULL THEN 0
+    ELSE EXISTS (
+        SELECT 1
+        FROM shelf_likes user_like
+        WHERE user_like.shelf_id = s.id
+        AND user_like.user_id = ?
+    )
+END AS isLikedByCurrentUser,
         COUNT(DISTINCT sl.id) AS likeCount,
         b.id AS book_id,
         b.title,
@@ -190,7 +199,8 @@ async function getPublicShelves() {
         b.title,
         b.author,
         b.cover_url
-     ORDER BY s.created_at DESC`
+     ORDER BY s.created_at DESC`,
+     [userId, userId]
     );
 
     /*JOIN users u ON s.user_id = u.id -> 
@@ -222,6 +232,7 @@ shelves.forEach((row) => {
             username: row.username,
             avatar_url: row.avatar_url,
             likeCount: Number(row.likeCount),
+            isLikedByCurrentUser: Boolean(row.isLikedByCurrentUser),
             bookCount: 0,
             books: []
         });

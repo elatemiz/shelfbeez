@@ -834,8 +834,199 @@ function renderBooks() {
     });
 }
 
+
+// ===================================
+// CREATE SHELF MODAL
+// ===================================
+
+// Get the modal elements.
+const createShelfModal = document.getElementById("create-shelf-modal");
+const createShelfBtn = document.getElementById("create-shelf-btn");
+const closeCreateShelfBtn = document.getElementById("close-create-shelf");
+const cancelCreateShelfBtn = document.getElementById("cancel-create-shelf");
+const createShelfForm = document.getElementById("create-shelf-form");
+
+// Open the create shelf modal.
+createShelfBtn.addEventListener("click", function() {
+    createShelfModal.showModal();
+});
+
+// Close the create shelf modal.
+function closeCreateShelfModal() {
+
+    createShelfModal.close();
+
+    // Reset the form fields.
+    createShelfForm.reset();
+
+}
+
+// Close modal with the X button.
+closeCreateShelfBtn.addEventListener("click", closeCreateShelfModal);
+
+// Close modal with the Cancel button.
+cancelCreateShelfBtn.addEventListener("click", closeCreateShelfModal);
+
+// Handle the create shelf form submission.
+createShelfForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    // Get the form values.
+    const shelfName = document.getElementById("shelf-name").value.trim();
+    const shelfDescription = document.getElementById("shelf-description").value.trim();
+    const shelfVisibility = Number(document.getElementById("shelf-visibility").value);
+
+    // Get the authentication token.
+    const token = localStorage.getItem("token");
+
+    try {
+
+        // Send the new shelf to the backend.
+        const response = await fetch("http://localhost:3000/api/shelves", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+
+            body: JSON.stringify({
+                name: shelfName,
+                description: shelfDescription,
+                is_public: shelfVisibility
+            })
+
+        });
+
+        const data = await response.json();
+
+        // Check if the request was successful.
+        if (!response.ok) {
+            alert(data.message || "Could not create the shelf.");
+            return;
+        }
+
+        alert("Shelf created successfully!");
+
+        // Close the modal and reset the form.
+        closeCreateShelfModal();
+
+        console.log("Created shelf:", data);
+
+    } catch (error) {
+
+        console.error("Error creating shelf:", error);
+        alert("Something went wrong. Please try again.");
+
+    }
+
+});
+
+// ===================================
+// LOAD USER SHELVES
+// ===================================
+
+async function loadUserShelves() {
+
+    try {
+
+        // Get the authentication token.
+        const token = localStorage.getItem("token");
+
+        // Fetch the user's shelves.
+        const response = await fetch("http://localhost:3000/api/shelves", {
+
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+
+        });
+
+        const data = await response.json();
+
+        // Check if the request was successful.
+        if (!response.ok) {
+            console.error(data.message);
+            return;
+        }
+
+        // Get the shelves container.
+        const shelvesGrid = document.getElementById("custom-shelves-grid");
+
+        // Clear the existing shelf cards.
+        shelvesGrid.innerHTML = "";
+
+        // Update the shelf count.
+        document.getElementById("shelves-count").textContent = data.shelves.length;
+
+        // Display a message if there are no shelves.
+        if (data.shelves.length === 0) {
+
+            shelvesGrid.innerHTML = `
+                <p class="empty-shelves-message">
+                    You haven't created any shelves yet.
+                </p>
+            `;
+
+            return;
+        }
+
+        // Create a card for each shelf.
+        data.shelves.forEach(shelf => {
+
+            const shelfCard = document.createElement("div");
+            shelfCard.classList.add("custom-shelf-card");
+
+            shelfCard.innerHTML = `
+                <div class="custom-shelf-card-header">
+
+                    <h3>${shelf.name}</h3>
+
+                    <span class="shelf-visibility">
+                        ${Number(shelf.is_public) === 1 ? "Public" : "Private"}
+                    </span>
+
+                </div>
+
+                <p class="custom-shelf-description">
+                    ${shelf.description || "No description available."}
+                </p>
+
+                <div class="custom-shelf-card-footer">
+
+                    <span>
+                        <i data-lucide="book-open"></i>
+                        ${shelf.bookCount} books
+                    </span>
+
+                    <button type="button" class="view-shelf-btn">
+                        View Shelf
+                    </button>
+
+                </div>
+            `;
+
+            shelvesGrid.appendChild(shelfCard);
+
+        });
+
+        // Render Lucide icons.
+        lucide.createIcons();
+
+    } catch (error) {
+
+        console.error("Error loading shelves:", error);
+
+    }
+
+}
+
 loadUserBooks();
 loadUserActivities();
+// Load the user's shelves when the profile page opens.
+loadUserShelves();
 
 
 

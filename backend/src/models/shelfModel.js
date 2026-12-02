@@ -12,20 +12,23 @@ async function createShelf(userId, name, description, isPublic) {
     return result.insertId; //returns id of created shelf
 }
 
-
 // Get all shelves belonging to a user.
 async function getUserShelves(userId) {
 
     const [shelves] = await db.query(
         `SELECT
-            id,
-            name,
-            description,
-            is_public,
-            created_at
-         FROM shelves
-         WHERE user_id = ?
-         ORDER BY created_at DESC`,
+            s.id,
+            s.name,
+            s.description,
+            s.is_public,
+            s.created_at,
+            COUNT(sb.book_id) AS bookCount
+         FROM shelves s
+         LEFT JOIN shelf_books sb
+            ON s.id = sb.shelf_id
+         WHERE s.user_id = ?
+         GROUP BY s.id
+         ORDER BY s.created_at DESC`,
         [userId]
     );
 

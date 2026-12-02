@@ -79,15 +79,10 @@
                         <span class="stat-number" id="books-count">0</span>
                         <span class="stat-label">Books</span>
                     </div>
-
+                    
                     <div class="profile-stat">
-                        <span class="stat-number">8</span>
+                        <span class="stat-number" id="shelves-count">0</span>
                         <span class="stat-label">Shelves</span>
-                    </div>
-
-                    <div class="profile-stat">
-                        <span class="stat-number">15</span>
-                        <span class="stat-label">Reviews</span>
                     </div>
                 </div>
             </div>
@@ -309,6 +304,41 @@
     </section>
 
 
+<!-- ==================================================
+     PROFILE CUSTOM SHELVES
+================================================== -->
+
+<section class="profile-custom-shelves">
+
+    <div class="custom-shelves-header">
+
+        <div>
+            <h2>My Shelves</h2>
+            <p>Collections for every kind of story.</p>
+        </div>
+
+        <button
+            type="button"
+            class="create-shelf-btn"
+            id="create-shelf-btn"
+        >
+            + Create Shelf
+        </button>
+
+    </div>
+
+    <!-- User-created shelves will be rendered here -->
+    <div
+        class="custom-shelves-grid"
+        id="custom-shelves-grid"
+    >
+
+    </div>
+
+</section>
+
+
+
     <!-- ==================================================
          PROFILE ACTIVITY
     ================================================== -->
@@ -444,6 +474,103 @@
         
     </div>
 </dialog>
+
+
+<!-- ==================================================
+     CREATE SHELF MODAL
+================================================== -->
+
+<dialog id="create-shelf-modal">
+
+    <div class="create-shelf-modal-content">
+
+        <div class="create-shelf-modal-header">
+
+            <h2>Create a Shelf</h2>
+
+            <button
+                type="button"
+                id="close-create-shelf"
+                aria-label="Close"
+            >
+                &times;
+            </button>
+
+        </div>
+
+        <form id="create-shelf-form">
+
+            <!-- Shelf name -->
+            <div class="form-group">
+
+                <label for="shelf-name">Shelf Name</label>
+
+                <input
+                    type="text"
+                    id="shelf-name"
+                    name="name"
+                    placeholder="e.g. Fantasy Collection"
+                    maxlength="100"
+                    required
+                >
+
+            </div>
+
+            <!-- Shelf description -->
+            <div class="form-group">
+
+                <label for="shelf-description">Description</label>
+
+                <textarea
+                    id="shelf-description"
+                    name="description"
+                    placeholder="What is this shelf about?"
+                    maxlength="500"
+                    rows="3"
+                ></textarea>
+
+            </div>
+
+            <!-- Shelf visibility -->
+            <div class="form-group">
+
+                <label for="shelf-visibility">Visibility</label>
+
+                <select
+                    id="shelf-visibility"
+                    name="is_public"
+                >
+                    <option value="1">Public</option>
+                    <option value="0">Private</option>
+                </select>
+
+            </div>
+
+            <!-- Modal actions -->
+            <div class="create-shelf-actions">
+
+                <button
+                    type="button"
+                    id="cancel-create-shelf"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    id="submit-create-shelf"
+                >
+                    Create Shelf
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</dialog>
+
  
  
 

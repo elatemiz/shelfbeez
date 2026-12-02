@@ -1149,3 +1149,162 @@
 
     z-index: 999;
 }
+
+
+/* ================================
+   PROFILE CUSTOM SHELVES
+================================ */
+
+.profile-custom-shelves {
+    margin-top: 60px;
+}
+
+.custom-shelves-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.custom-shelves-header h2 {
+    color: var(--primary);
+    font-family: 'Fraunces', serif;
+    margin-bottom: 6px;
+}
+
+.custom-shelves-header p {
+    color: var(--secondary);
+    font-size: 14px;
+}
+
+.create-shelf-btn {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Epilogue', sans-serif;
+    transition: background-color 0.2s ease;
+}
+
+.create-shelf-btn:hover {
+    background-color: var(--secondary);
+}
+
+.custom-shelves-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+
+/* ================================
+   CREATE SHELF MODAL
+================================ */
+
+#create-shelf-modal {
+    border: none;
+    border-radius: 14px;
+    padding: 0;
+    width: min(90%, 480px);
+    background-color: var(--background);
+    color: var(--primary);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+#create-shelf-modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+.create-shelf-modal-content {
+    padding: 30px;
+}
+
+.create-shelf-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.create-shelf-modal-header h2 {
+    font-family: 'Fraunces', serif;
+    color: var(--primary);
+}
+
+#close-create-shelf {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: var(--secondary);
+    cursor: pointer;
+}
+
+#create-shelf-modal .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+#create-shelf-modal .form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+#create-shelf-modal input,
+#create-shelf-modal textarea,
+#create-shelf-modal select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--secondary);
+    border-radius: 7px;
+    background-color: white;
+    color: var(--primary);
+    font-family: 'Epilogue', sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+#create-shelf-modal input:focus,
+#create-shelf-modal textarea:focus,
+#create-shelf-modal select:focus {
+    border-color: var(--primary);
+}
+
+#create-shelf-modal textarea {
+    resize: vertical;
+}
+
+.create-shelf-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.create-shelf-actions button {
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: 'Epilogue', sans-serif;
+}
+
+#cancel-create-shelf {
+    background-color: transparent;
+    border: 1px solid var(--secondary);
+    color: var(--primary);
+}
+
+#submit-create-shelf {
+    background-color: var(--primary);
+    border: none;
+    color: white;
+}
+
+#submit-create-shelf:hover {
+    background-color: var(--secondary);
+}
+

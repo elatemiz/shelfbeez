@@ -1009,8 +1009,15 @@ async function loadUserShelves() {
             `;
 
             shelvesGrid.appendChild(shelfCard);
+            
+            const viewShelfBtn = shelfCard.querySelector(".view-shelf-btn");
 
+            viewShelfBtn.addEventListener("click", function() {
+            window.location.href = `shelf-detail.html?id=${shelf.id}`;
         });
+
+       
+    });
 
         // Render Lucide icons.
         lucide.createIcons();

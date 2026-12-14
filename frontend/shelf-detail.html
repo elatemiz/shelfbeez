@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shelf Details | ShelfBeez</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/shelf-detail.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header id="navbar-container"></header>
+
+    <!-- SHELF DETAIL PAGE -->
+    <main class="shelf-detail-page">
+
+        <!-- Shelf information -->
+        <section class="shelf-detail-header">
+
+            <a href="profile.html" class="back-to-profile">
+                &larr; Back to Profile
+            </a>
+
+            <div class="shelf-detail-info">
+
+                <div>
+                    <h1 id="shelf-detail-name">Loading shelf...</h1>
+
+                    <p id="shelf-detail-description"></p>
+                </div>
+
+                <span id="shelf-detail-visibility"></span>
+
+            </div>
+
+            <p id="shelf-detail-book-count"></p>
+
+        </section>
+
+        <!-- Shelf books -->
+        <section class="shelf-detail-books">
+
+            <h2>Books in this Shelf</h2>
+
+            <div
+                id="shelf-detail-grid"
+                class="shelf-detail-grid"
+            >
+                <!-- Books will be loaded dynamically -->
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- SCRIPTS -->
+    <script src="js/main.js"></script>
+    <script src="js/shelf-detail.js"></script>
+
+</body>
+</html>

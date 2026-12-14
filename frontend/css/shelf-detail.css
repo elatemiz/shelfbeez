@@ -1,0 +1,77 @@
+
+/* ================================
+   SHELF DETAIL PAGE
+================================ */
+
+.shelf-detail-page {
+    max-width: 1200px;
+    width: 90%;
+    margin: 60px auto;
+}
+
+.shelf-detail-header {
+    background-color: var(--surface);
+    padding: 35px;
+    border-radius: 12px;
+    margin-bottom: 45px;
+}
+
+.back-to-profile {
+    display: inline-block;
+    color: var(--secondary);
+    text-decoration: none;
+    font-family: 'Epilogue', sans-serif;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.back-to-profile:hover {
+    color: var(--primary);
+}
+
+.shelf-detail-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.shelf-detail-info h1 {
+    font-family: 'Fraunces', serif;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.shelf-detail-info p {
+    color: var(--secondary);
+    font-family: 'Epilogue', sans-serif;
+    line-height: 1.6;
+}
+
+#shelf-detail-visibility {
+    background-color: rgba(74, 63, 53, 0.1);
+    color: var(--primary);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-family: 'Epilogue', sans-serif;
+}
+
+#shelf-detail-book-count {
+    color: var(--primary);
+    font-family: 'Epilogue', sans-serif;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.shelf-detail-books h2 {
+    font-family: 'Fraunces', serif;
+    color: var(--primary);
+    margin-bottom: 25px;
+}
+
+.shelf-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}

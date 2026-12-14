@@ -12,9 +12,19 @@ async function loadTrendingBooks() {
             "https://openlibrary.org/search.json?q=subject:fiction&sort=rating desc&limit=4&fields=key,title,author_name,cover_i"
         );
 
+        // Check whether the API request was successful.
+        if (!response.ok) {
+        throw new Error(`Open Library API error: ${response.status}`);
+        }
+
         const data =  await response.json(); //The API returns its response in JSON format.
 
         //map() is an array method that creates a new array by transforming every element of an existing array
+
+        // Check whether the API returned a valid book list.
+        if (!Array.isArray(data.docs)) {
+           throw new Error("Invalid book data received from Open Library.");
+        }
 
         const trendingBooks = data.docs.map(function(book) { 
 
@@ -26,7 +36,7 @@ async function loadTrendingBooks() {
                     : "Unknown Author",
                 cover: book.cover_i
                     ? `https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`
-                    : "assets/images/cover_palceholder.jpg"
+                    : "assets/images/cover_placeholder.jpg"
             };
         });
 

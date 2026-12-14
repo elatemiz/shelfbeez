@@ -10,9 +10,19 @@ async function loadBookshelfBooks() {
             "https://openlibrary.org/search.json?q=subject:fiction&limit=16&fields=key,title,author_name,cover_i"
         );
 
+        // Check whether the API request was successful.
+        if (!response.ok) {
+            throw new Error(`Open Library API error: ${response.status}`);
+        }
+
         const data = await response.json();
 
-        const books = data.docs.map(function(book){
+        // Check whether the API returned a valid book list.
+        if (!Array.isArray(data.docs)) {
+            throw new Error("Invalid book data received from Open Library.");
+        }
+
+        const books = data.docs.map(function(book) {
 
             return {
                 id: book.key,
@@ -24,13 +34,15 @@ async function loadBookshelfBooks() {
                     ? `https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`
                     : "assets/images/cover_placeholder.jpg"
             };
+
         });
 
         renderBookshelf(books);
 
     } catch(error) {
 
-        console.error("Bookshelf API error", error);
+        console.error("Bookshelf API error:", error);
+
     }
 }
 
@@ -38,9 +50,20 @@ function renderBookshelf(books) {
 
     const shelves = [shelf1, shelf2];
 
+    // Check whether the shelf elements exist.
+    if (shelves.some(shelf => !shelf)) {
+        console.error("Bookshelf elements could not be found.");
+        return;
+    }
+
+    // Clear previous books.
+    shelves.forEach(shelf => {
+        shelf.innerHTML = "";
+    });
+
     books.forEach(function(book, index) {
 
-        const bookElement =document.createElement("div");
+        const bookElement = document.createElement("div");
 
         bookElement.classList.add("book");
 
@@ -56,15 +79,15 @@ function renderBookshelf(books) {
 
         bookElement.addEventListener("click", function() {
 
-            window.location.href = 
-               `book-detail.html?id=${encodeURIComponent(book.id)}`;
+            window.location.href =
+                `book-detail.html?id=${encodeURIComponent(book.id)}`;
 
         });
 
         const shelfIndex = index < 12 ? 0 : 1;
 
         shelves[shelfIndex].appendChild(bookElement);
-    
+
     });
 }
 

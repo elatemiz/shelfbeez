@@ -1200,6 +1200,113 @@
 
 
 /* ================================
+   CUSTOM SHELF CARDS
+================================ */
+
+.custom-shelf-card {
+    background-color: var(--surface);
+    border: 1px solid rgba(74, 63, 53, 0.12);
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    min-height: 190px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.custom-shelf-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(74, 63, 53, 0.10);
+}
+
+.custom-shelf-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.custom-shelf-card-header h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    color: var(--primary);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.shelf-visibility {
+    flex-shrink: 0;
+    font-family: 'Epilogue', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background-color: rgba(74, 63, 53, 0.09);
+    color: var(--primary);
+}
+
+.custom-shelf-description {
+    font-family: 'Epilogue', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--secondary);
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+.custom-shelf-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid rgba(74, 63, 53, 0.12);
+}
+
+.custom-shelf-card-footer span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Epilogue', sans-serif;
+    font-size: 12px;
+    color: var(--primary);
+}
+
+.custom-shelf-card-footer svg {
+    width: 15px;
+    height: 15px;
+}
+
+.view-shelf-btn {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 13px;
+    font-family: 'Epilogue', sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.view-shelf-btn:hover {
+    background-color: var(--secondary);
+}
+
+.empty-shelves-message {
+    color: var(--secondary);
+    font-family: 'Epilogue', sans-serif;
+    font-size: 14px;
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+
+
+/* ================================
    CREATE SHELF MODAL
 ================================ */
 

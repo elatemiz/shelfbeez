@@ -96,43 +96,69 @@ async function loadShelfBooks() {
 }
 
 
-// Render books inside the shelf
+
+// Render books inside the custom bookshelf
 function renderShelfBooks(books) {
 
-    const shelfGrid = document.getElementById("shelf-detail-grid");
+    const shelfRows = document.querySelectorAll(
+        ".shelf-detail-bookshelf .shelf-row"
+    );
 
-    shelfGrid.innerHTML = "";
+    // Clear all shelf rows
+    shelfRows.forEach(function(row) {
+        row.querySelector(".books").innerHTML = "";
+    });
 
     if (books.length === 0) {
-        shelfGrid.innerHTML = `
+        const shelfBooksSection = document.querySelector(
+            ".shelf-detail-bookshelf-wrapper"
+        );
+
+        shelfBooksSection.innerHTML = `
             <p class="empty-shelves-message">
-                There are no books in this shelf yet.
+                This shelf is empty. Add some books to get started!
             </p>
         `;
+
         return;
     }
 
-    books.forEach(function(book) {
+    // Distribute books across shelf rows
+    books.forEach(function(book, index) {
 
-        const bookCard = document.createElement("article");
-        bookCard.classList.add("book-card");
+        const rowIndex = Math.floor(index / 12);
 
-        const cover = book.cover_url || "assets/images/cover_placeholder.jpg";
+        // Stop if all available shelf rows are full
+        if (rowIndex >= shelfRows.length) {
+            return;
+        }
 
-        bookCard.innerHTML = `
-            <img src="${cover}" alt="${book.title}">
-            <div class="book-info">
-                <h3>${book.title}</h3>
-                <p>${book.author || "Unknown Author"}</p>
-            </div>
+        const booksContainer = shelfRows[rowIndex].querySelector(".books");
+
+        const bookElement = document.createElement("div");
+        bookElement.classList.add("book");
+
+        const cover = book.cover_url ||
+            "assets/images/cover_placeholder.jpg";
+
+        bookElement.innerHTML = `
+            <img
+                src="${cover}"
+                class="book-cover"
+                alt="${book.title}"
+                loading="lazy"
+            >
+            <div class="book-spine"></div>
         `;
 
-        bookCard.addEventListener("click", function() {
+        // Open book details when clicked
+        bookElement.addEventListener("click", function() {
             window.location.href =
                 `book-detail.html?id=${encodeURIComponent(book.openlibrary_key)}`;
         });
 
-        shelfGrid.appendChild(bookCard);
+        booksContainer.appendChild(bookElement);
 
     });
 }
+

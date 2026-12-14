@@ -15,12 +15,31 @@
 <body>
 
     <!-- NAVBAR -->
-    <header id="navbar-container"></header>
+    <header class="navbar">
+        <div class="container">
 
-    <!-- SHELF DETAIL PAGE -->
+            <a href="index.html" class="logo">
+                ShelfBeez
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="books.html">Books</a>
+                <a href="community.html">Community</a>
+            </nav>
+
+            <div class="nav-actions" id="nav-actions">
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="register.html" class="register-btn">Sign Up</a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
     <main class="shelf-detail-page">
 
-        <!-- Shelf information -->
+        <!-- Shelf Information -->
         <section class="shelf-detail-header">
 
             <a href="profile.html" class="back-to-profile">
@@ -31,7 +50,6 @@
 
                 <div>
                     <h1 id="shelf-detail-name">Loading shelf...</h1>
-
                     <p id="shelf-detail-description"></p>
                 </div>
 
@@ -43,23 +61,75 @@
 
         </section>
 
-        <!-- Shelf books -->
+        <!-- Shelf Books -->
         <section class="shelf-detail-books">
 
-            <h2>Books in this Shelf</h2>
+            <div class="shelf-detail-books-header">
+                <h2>Books in this Shelf</h2>
 
-            <div
-                id="shelf-detail-grid"
-                class="shelf-detail-grid"
-            >
-                <!-- Books will be loaded dynamically -->
+                <button class="add-book-btn" id="add-shelf-book-btn">
+                    + Add Book
+                </button>
             </div>
+
+           
+<div class="shelf-detail-bookshelf-wrapper">
+
+    <div class="shelf-detail-bookshelves">
+
+        <!-- First bookshelf -->
+        <div class="shelf-detail-bookshelf">
+
+            <div class="bookshelf-top"></div>
+
+            <div class="shelf-row">
+                <div class="books"></div>
+            </div>
+
+            <div class="shelf-row">
+                <div class="books"></div>
+            </div>
+
+            <div class="shelf-row">
+                <div class="books"></div>
+            </div>
+
+            <div class="bookshelf-bottom"></div>
+
+        </div>
+
+        <!-- Second bookshelf -->
+        <div class="shelf-detail-bookshelf">
+
+            <div class="bookshelf-top"></div>
+
+            <div class="shelf-row">
+                <div class="books"></div>
+            </div>
+
+            <div class="shelf-row">
+                <div class="books"></div>
+            </div>
+
+            <div class="shelf-row">
+                <div class="books"></div>
+            </div>
+
+            <div class="bookshelf-bottom"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
 
         </section>
 
     </main>
 
     <!-- SCRIPTS -->
+    <script src="assets/js/lucide.min.js"></script>
     <script src="js/main.js"></script>
     <script src="js/shelf-detail.js"></script>
 

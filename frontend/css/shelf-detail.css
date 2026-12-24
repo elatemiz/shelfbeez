@@ -1,322 +1,307 @@
 
-/* ================================
+/* ==================================================
    SHELF DETAIL PAGE
-================================ */
+================================================== */
 
 .shelf-detail-page {
-    max-width: 1200px;
-    width: 90%;
-    margin: 60px auto;
+    width: min(1100px, 92%);
+    margin: 45px auto 100px;
 }
 
-.shelf-detail-header {
-    background-color: var(--surface);
-    padding: 35px;
-    border-radius: 12px;
-    margin-bottom: 45px;
-}
 
-.back-to-profile {
-    display: inline-block;
+/* ==================================================
+   BACK LINK
+================================================== */
+
+.shelf-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
     color: var(--secondary);
     text-decoration: none;
-    font-family: 'Epilogue', sans-serif;
+
+    font-family: "Epilogue", sans-serif;
     font-size: 13px;
-    margin-bottom: 25px;
+    font-weight: 500;
+
+    margin-bottom: 40px;
+
+    transition: color 0.2s ease;
 }
 
-.back-to-profile:hover {
+.shelf-back-link:hover {
     color: var(--primary);
 }
 
-.shelf-detail-info {
+.back-arrow {
+    font-size: 20px;
+    line-height: 1;
+}
+
+
+/* ==================================================
+   SHELF INTRO
+================================================== */
+
+.shelf-intro {
+    width: 100%;
+    max-width: 760px;
+
+    margin: 0 auto 65px;
+
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 20px;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
 }
 
-.shelf-detail-info h1 {
-    font-family: 'Fraunces', serif;
-    color: var(--primary);
-    margin-bottom: 10px;
+
+/* ==================================================
+   SHELF TITLE
+================================================== */
+
+.shelf-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
 }
 
-.shelf-detail-info p {
+.shelf-eyebrow {
+    font-family: "Epilogue", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+
     color: var(--secondary);
-    font-family: 'Epilogue', sans-serif;
-    line-height: 1.6;
+
+    margin-bottom: 15px;
 }
 
-#shelf-detail-visibility {
-    background-color: rgba(74, 63, 53, 0.1);
+#shelf-detail-title {
+    font-family: "Fraunces", serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 500;
+
     color: var(--primary);
-    padding: 7px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-family: 'Epilogue', sans-serif;
+
+    text-align: center;
+
+    margin: 0;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
 }
 
-#shelf-detail-book-count {
-    color: var(--primary);
-    font-family: 'Epilogue', sans-serif;
-    font-size: 13px;
-    margin-top: 20px;
+
+/* ==================================================
+   SHELF INFORMATION
+================================================== */
+
+.shelf-info {
+    width: 100%;
+    max-width: 620px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-top: 25px;
 }
 
-.shelf-detail-books h2 {
-    font-family: 'Fraunces', serif;
-    color: var(--primary);
-    margin-bottom: 25px;
+#shelf-detail-description {
+    font-family: "Epilogue", sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: var(--secondary);
+
+    text-align: center;
+
+    max-width: 560px;
+
+    margin: 0;
 }
 
-.shelf-detail-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+.shelf-info-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     gap: 25px;
+
+    margin-top: 25px;
+}
+
+.shelf-book-count {
+    font-family: "Epilogue", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    color: var(--primary);
+
+    letter-spacing: 0.5px;
 }
 
 
-/* =================================
-   SHELF DETAIL BOOKSHELF
-================================= */
+/* ==================================================
+   ADD BOOK BUTTON
+================================================== */
 
-.shelf-detail-bookshelf-wrapper {
+.shelf-add-book-btn {
+    padding: 11px 22px;
+
+    border: 1px solid var(--primary);
+    border-radius: 3px;
+
+    background-color: var(--primary);
+    color: var(--background);
+
+    font-family: "Epilogue", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.shelf-add-book-btn:hover {
+    background-color: transparent;
+    color: var(--primary);
+
+    transform: translateY(-2px);
+}
+
+/* ==================================================
+   SHELF DETAIL BOOKSHELF
+================================================== */
+
+.shelf-detail-page .profile-bookshelf-wrapper {
     width: 100%;
     display: flex;
     justify-content: center;
 }
 
-
-/* ==================================================
-   TWO BOOKSHELVES
-================================================== */
-
-.shelf-detail-bookshelves {
+.shelf-detail-page .profile-bookshelves {
     display: flex;
     align-items: stretch;
 
     width: 100%;
     max-width: 1000px;
 
-    filter:
-        drop-shadow(0 15px 20px rgba(80, 60, 40, 0.18));
+    filter: drop-shadow(0 15px 20px rgba(80, 60, 40, 0.18));
 }
+
 /* ==================================================
-   INDIVIDUAL PROFILE BOOKSHELF
+   SHELF DETAIL BOOKSHELF HEIGHT
 ================================================== */
 
-.shelf-detail-bookshelf {
-    position: relative;
-
-    flex: 1;
-    min-width: 0;
-
+.shelf-detail-page .profile-bookshelf {
     height: 470px;
+}
 
-    padding: 15px 18px 20px;
+/* ==================================================
+   THREE SHELVES PER BOOKCASE
+================================================== */
 
-    background-color: #725c42;
+.shelf-detail-page .profile-bookshelf .shelf-row {
+    height: 33.333%;
+}
 
-    box-sizing: border-box;
+/* ==================================================
+   RESPONSIVE
+================================================== */
 
-    overflow: visible;
+@media (max-width: 768px) {
+
+    .shelf-detail-page {
+        width: 94%;
+        margin-top: 30px;
+    }
+
+    .shelf-back-link {
+        margin-bottom: 30px;
+    }
+
+    .shelf-intro {
+        margin-bottom: 45px;
+    }
+
+    .shelf-detail-bookshelves {
+        max-width: 100%;
+    }
+
+    .shelf-detail-bookshelf {
+        height: 380px;
+        border-width: 5px;
+        border-bottom-width: 9px;
+    }
+
+    .shelf-detail-bookshelf .shelf-row {
+        padding: 0 5px;
+    }
+
+    .shelf-detail-bookshelf .books {
+        gap: 2px;
+    }
+
+    .shelf-detail-bookshelf .book {
+        width: 15px;
+        flex-basis: 15px;
+    }
+
+    .shelf-detail-bookshelf .book:hover {
+        height: 115%;
+        transform: translateY(-4px) scaleX(1.25);
+    }
+
 }
 
 
-/*
-   Remove rounded corners from the middle.
-   The two shelves should look like one large bookshelf.
-*/
+@media (max-width: 480px) {
 
-.shelf-detail-bookshelf:first-child {
-    border-radius: 5px 0 0 5px;
+    .shelf-detail-page {
+        width: 96%;
+    }
+
+    .shelf-intro {
+        margin-bottom: 35px;
+    }
+
+    .shelf-info-bottom {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .shelf-detail-bookshelves {
+        width: 100%;
+    }
+
+    .shelf-detail-bookshelf {
+        height: 300px;
+        border-width: 4px;
+        border-bottom-width: 7px;
+    }
+
+    .shelf-detail-bookshelf .books {
+        gap: 1px;
+    }
+
+    .shelf-detail-bookshelf .book {
+        width: 10px;
+        flex-basis: 10px;
+    }
+
+    .shelf-detail-bookshelf .book:hover {
+        height: 110%;
+        transform: translateY(-3px) scaleX(1.2);
+    }
+
 }
-
-.shelf-detail-bookshelf:last-child {
-    border-radius: 0 5px 5px 0;
-}
-
-/* Bookshelf top and bottom */
-
-.shelf-detail-bookshelf .bookshelf-top,
-.shelf-detail-bookshelf .bookshelf-bottom {
-    position: absolute;
-    left: -8px;
-    width: calc(100% + 16px);
-    height: 18px;
-    background-color: #634d36;
-    border-radius: 4px;
-    z-index: 5;
-}
-
-.shelf-detail-bookshelf .bookshelf-top {
-    top: -8px;
-}
-
-.shelf-detail-bookshelf .bookshelf-bottom {
-    bottom: -8px;
-}
-
-/* Shelf rows */
-
-.shelf-detail-bookshelf .shelf-row {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    min-width: 0;
-    height: 130px;
-
-    display: flex;
-    align-items: flex-end;
-
-    padding: 10px 11px 12px;
-
-    background-color: #80694b;
-    border-bottom: 12px solid #5f4933;
-
-    box-sizing: border-box;
-    overflow: visible;
-}
-
-.shelf-detail-bookshelf .shelf-row::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 12px;
-    background-color: rgba(45, 32, 20, 0.12);
-}
-
-.shelf-detail-bookshelf .shelf-row:hover {
-    z-index: 10;
-}
-
-/* Book container */
-
-.shelf-detail-bookshelf .books {
-    width: 100%;
-    height: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-start;
-
-    gap: 5px;
-    overflow: visible;
-    padding-bottom: 0;
-    margin-bottom: -12px;
-
-    flex-direction: row;
-    flex-wrap: nowrap;
-}
-
-/* Individual books */
-
-.shelf-detail-bookshelf .book {
-    position: relative;
-    overflow: visible;
-
-    flex: 0 0 auto;
-    width: 22px;
-    height: 105px;
-    margin-right: -5px;
-
-    cursor: pointer;
-
-    transform-origin: bottom center;
-    transform-style: preserve-3d;
-
-    transition:
-        transform 0.3s ease,
-        margin 0.3s ease;
-
-    z-index: 1;
-}
-
-/* Front cover */
-
-.shelf-detail-bookshelf .book .book-cover {
-    position: absolute;
-    display: block;
-
-    left: 0;
-    bottom: 0;
-
-    width: 22px;
-    height: 105px;
-
-    object-fit: cover;
-    object-position: center;
-
-    border: 1px solid rgba(45, 32, 20, 0.2);
-    border-radius: 2px 2px 0 0;
-
-    box-shadow: 2px 0 3px rgba(45, 32, 20, 0.18);
-
-    z-index: 2;
-
-    transition:
-        width 0.3s ease,
-        height 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-/* Book spine */
-
-.shelf-detail-bookshelf .book-spine {
-    position: absolute;
-    top: 1px;
-    left: 1px;
-
-    width: 3px;
-    height: 103px;
-
-    background: linear-gradient(
-        to right,
-        rgba(35, 23, 14, 0.55),
-        rgba(35, 23, 14, 0.18),
-        rgba(255, 255, 255, 0.22)
-    );
-
-    border-radius: 2px 0 0 0;
-    box-shadow: 1px 0 2px rgba(35, 23, 14, 0.18);
-
-    z-index: 3;
-    pointer-events: none;
-}
-
-/* Hover effect */
-
-.shelf-detail-bookshelf .book:hover {
-    transform: rotateY(-8deg) scale(1.04);
-    margin-right: 12px;
-    z-index: 100;
-}
-
-/* Enlarge book cover on hover */
-
-.shelf-detail-bookshelf .book:hover .book-cover {
-    width: auto !important;
-    height: 170px !important;
-
-    max-width: none !important;
-    max-height: none !important;
-
-    left: 50%;
-    transform: translateX(-50%);
-
-    object-fit: contain;
-    object-position: bottom center;
-
-    border-radius: 4px;
-    box-shadow: 0 8px 18px rgba(45, 32, 20, 0.3);
-
-    z-index: 999;
-}
-
-
 

@@ -8,88 +8,122 @@
 
     <title>Shelf Details | ShelfBeez</title>
 
+    <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/shelf-detail.css">
+    <link rel="stylesheet" href="css/profile.css">
+    
 </head>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+    </style>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+    </style>
 
 <body>
 
-    <!-- NAVBAR -->
-    <header class="navbar">
-        <div class="container">
+   <!-- ==================== NAVBAR ==================== -->
+   <header class="navbar">
+    <div class="container">
 
-            <a href="index.html" class="logo">
-                ShelfBeez
-            </a>
+        <a href="index.html" class="logo">
+            ShelfBeez
+        </a>
 
-            <nav class="nav-links">
-                <a href="index.html">Home</a>
-                <a href="books.html">Books</a>
-                <a href="community.html">Community</a>
-            </nav>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="books.html">Books</a>
+            <a href="community.html">Community</a>
+        </nav>
 
-            <div class="nav-actions" id="nav-actions">
-                <a href="login.html" class="login-btn">Login</a>
-                <a href="register.html" class="register-btn">Sign Up</a>
-            </div>
-
+        <div class="nav-actions" id="nav-actions">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="register.html" class="register-btn">Sign Up</a>
         </div>
-    </header>
 
-    <!-- MAIN CONTENT -->
+    </div>
+</header> 
+
+
+    <!-- Shelf Detail Page -->
     <main class="shelf-detail-page">
 
-        <!-- Shelf Information -->
-        <section class="shelf-detail-header">
+        <!-- Back Navigation -->
+        <a href="profile.html" class="shelf-back-link">
+            <span class="back-arrow">←</span>
+            Back to Profile
+        </a>
 
-            <a href="profile.html" class="back-to-profile">
-                &larr; Back to Profile
-            </a>
 
-            <div class="shelf-detail-info">
+        <!-- Shelf Introduction -->
+        <section class="shelf-intro">
 
-                <div>
-                    <h1 id="shelf-detail-name">Loading shelf...</h1>
-                    <p id="shelf-detail-description"></p>
-                </div>
-
-                <span id="shelf-detail-visibility"></span>
-
+                <h1 id="shelf-detail-title">
+                    My Shelf
+                </h1>
             </div>
 
-            <p id="shelf-detail-book-count"></p>
+
+            <!-- Shelf Information -->
+            <div class="shelf-info">
+
+                <p id="shelf-detail-description">
+                    A collection of favorite books and stories.
+                </p>
+
+                <p id="shelf-detail-visibility"></p>
+
+                <div class="shelf-info-bottom">
+
+                    <span class="shelf-book-count" id="shelf-detail-book-count">
+                        0 books
+                    </span>
+                
+
+                <button
+                    type="button"
+                    class="add-book-btn"
+                    id="add-shelf-book-btn"
+                >
+                    + Add Book
+                </button>
+
+                </div>
+
+            </div>
 
         </section>
 
-        <!-- Shelf Books -->
-        <section class="shelf-detail-books">
 
-            <div class="shelf-detail-books-header">
-                <h2>Books in this Shelf</h2>
+       
 
-                <button class="add-book-btn" id="add-shelf-book-btn">
-                    + Add Book
-                </button>
-            </div>
+           <!-- 
+     SHELF BOOKSHELF
+================================================== -->
 
-           
-<div class="shelf-detail-bookshelf-wrapper">
+<div class="profile-bookshelf-wrapper">
 
-    <div class="shelf-detail-bookshelves">
+    <div class="profile-bookshelves">
 
-        <!-- First bookshelf -->
-        <div class="shelf-detail-bookshelf">
+        <!-- LEFT BOOKSHELF -->
+        <div class="profile-bookshelf">
 
             <div class="bookshelf-top"></div>
 
+            <!-- Shelf 1 -->
             <div class="shelf-row">
                 <div class="books"></div>
             </div>
 
+            <!-- Shelf 2 -->
             <div class="shelf-row">
                 <div class="books"></div>
             </div>
 
+            <!-- Shelf 3 -->
             <div class="shelf-row">
                 <div class="books"></div>
             </div>
@@ -98,19 +132,23 @@
 
         </div>
 
-        <!-- Second bookshelf -->
-        <div class="shelf-detail-bookshelf">
+
+        <!-- RIGHT BOOKSHELF -->
+        <div class="profile-bookshelf">
 
             <div class="bookshelf-top"></div>
 
+            <!-- Shelf 1 -->
             <div class="shelf-row">
                 <div class="books"></div>
             </div>
 
+            <!-- Shelf 2 -->
             <div class="shelf-row">
                 <div class="books"></div>
             </div>
 
+            <!-- Shelf 3 -->
             <div class="shelf-row">
                 <div class="books"></div>
             </div>
@@ -122,13 +160,12 @@
     </div>
 
 </div>
-
-
-        </section>
+            
 
     </main>
 
-    <!-- SCRIPTS -->
+
+    <!-- Scripts -->
     <script src="assets/js/lucide.min.js"></script>
     <script src="js/main.js"></script>
     <script src="js/shelf-detail.js"></script>

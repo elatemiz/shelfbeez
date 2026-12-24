@@ -5,7 +5,7 @@ const shelfId = Number(urlParams.get("id"));
 
 // Check if the shelf ID is valid
 if (!Number.isInteger(shelfId) || shelfId <= 0) {
-    document.getElementById("shelf-detail-name").textContent = "Invalid shelf";
+    document.getElementById("shelf-detail-title").textContent = "Invalid shelf";
 } else {
     loadShelfDetails();
 }
@@ -40,12 +40,12 @@ async function loadShelfDetails() {
         });
 
         if (!shelf) {
-            document.getElementById("shelf-detail-name").textContent = "Shelf not found";
+            document.getElementById("shelf-detail-title").textContent = "Shelf not found";
             return;
         }
 
         // Display shelf information
-        document.getElementById("shelf-detail-name").textContent = shelf.name;
+        document.getElementById("shelf-detail-title").textContent = shelf.name;
 
         document.getElementById("shelf-detail-description").textContent =
             shelf.description || "No description available.";
@@ -61,7 +61,7 @@ async function loadShelfDetails() {
 
     } catch (error) {
         console.error("Error loading shelf details:", error);
-        document.getElementById("shelf-detail-name").textContent = "Could not load shelf";
+        document.getElementById("shelf-detail-title").textContent = "Could not load shelf";
     }
 }
 
@@ -101,7 +101,7 @@ async function loadShelfBooks() {
 function renderShelfBooks(books) {
 
     const shelfRows = document.querySelectorAll(
-        ".shelf-detail-bookshelf .shelf-row"
+        ".shelf-detail-page .profile-bookshelf .shelf-row"
     );
 
     // Clear all shelf rows
@@ -162,3 +162,10 @@ function renderShelfBooks(books) {
     });
 }
 
+// Redirect to books page with the current shelf ID
+document.getElementById("add-shelf-book-btn")
+    .addEventListener("click", function() {
+
+        window.location.href = `books.html?shelfId=${shelfId}`;
+
+    });

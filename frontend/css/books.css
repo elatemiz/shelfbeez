@@ -432,3 +432,39 @@
 .book-rating select:focus {
     border-color: var(--primary);
 }
+
+/* ==================================================
+   CUSTOM SHELF SELECTION
+================================================== */
+
+.book-custom-shelf {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin-top: 20px;
+}
+
+.book-custom-shelf label {
+    font-family: "Epilogue", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--primary);
+}
+
+.book-custom-shelf select {
+    width: 100%;
+    max-width: 280px;
+
+    padding: 11px 12px;
+
+    border: 1px solid var(--secondary);
+    border-radius: 5px;
+
+    background-color: var(--background);
+    color: var(--primary);
+
+    font-family: "Epilogue", sans-serif;
+    font-size: 13px;
+}

@@ -209,6 +209,7 @@ async function getUserBooks(userId) {
     // Get all books belonging to the user
     const [books] = await db.query(
         `SELECT
+            b.id,
             b.openlibrary_key,
             b.title,
             b.author,

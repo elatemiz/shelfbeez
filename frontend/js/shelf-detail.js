@@ -1,3 +1,27 @@
+// Book detail modal elements
+const addBookModal = document.querySelector("#add-book-modal");
+const addBookForm = document.querySelector("#add-book-form");
+
+const statusInput = document.querySelector("#book-status");
+const ratingInput = document.querySelector("#book-rating");
+const customShelfSelect = document.querySelector("#custom-shelf-select");
+
+const closeBookModalButton = document.querySelector("#close-book-modal");
+
+const deleteBookButton = document.querySelector("#delete-book-btn");
+const deleteDialog = document.querySelector("#delete-dialog");
+const cancelDeleteButton = document.querySelector("#cancel-delete");
+const confirmDeleteButton = document.querySelector("#confirm-delete");
+
+const editBookInfo = document.querySelector("#edit-book-info");
+const editBookCover = document.querySelector("#edit-book-cover");
+const editBookTitle = document.querySelector("#edit-book-title");
+const editBookAuthor = document.querySelector("#edit-book-author");
+
+let editingBook = null;
+
+
+
 
 // Get the shelf ID from the URL
 const urlParams = new URLSearchParams(window.location.search);
@@ -95,26 +119,25 @@ async function loadShelfBooks() {
     }
 }
 
-
-
-// Render books inside the custom bookshelf
+// Render books inside the custom shelf.
 function renderShelfBooks(books) {
 
     const shelfRows = document.querySelectorAll(
         ".shelf-detail-page .profile-bookshelf .shelf-row"
     );
 
-    // Clear all shelf rows
-    shelfRows.forEach(function(row) {
+    // Clear existing books.
+    shelfRows.forEach(row => {
         row.querySelector(".books").innerHTML = "";
     });
 
+    // Handle empty shelves.
     if (books.length === 0) {
-        const shelfBooksSection = document.querySelector(
-            ".shelf-detail-bookshelf-wrapper"
+        const shelfWrapper = document.querySelector(
+            ".profile-bookshelf-wrapper"
         );
 
-        shelfBooksSection.innerHTML = `
+        shelfWrapper.innerHTML = `
             <p class="empty-shelves-message">
                 This shelf is empty. Add some books to get started!
             </p>
@@ -123,44 +146,127 @@ function renderShelfBooks(books) {
         return;
     }
 
-    // Distribute books across shelf rows
     books.forEach(function(book, index) {
 
         const rowIndex = Math.floor(index / 12);
 
-        // Stop if all available shelf rows are full
-        if (rowIndex >= shelfRows.length) {
-            return;
-        }
+        if (rowIndex >= shelfRows.length) return;
 
         const booksContainer = shelfRows[rowIndex].querySelector(".books");
 
         const bookElement = document.createElement("div");
         bookElement.classList.add("book");
 
-        const cover = book.cover_url ||
-            "assets/images/cover_placeholder.jpg";
+        const coverImage = document.createElement("img");
+        coverImage.classList.add("book-cover");
+        coverImage.src = book.cover_url || "assets/images/cover_placeholder.jpg";
+        coverImage.alt = book.title;
+        coverImage.loading = "lazy";
 
-        bookElement.innerHTML = `
-            <img
-                src="${cover}"
-                class="book-cover"
-                alt="${book.title}"
-                loading="lazy"
-            >
-            <div class="book-spine"></div>
-        `;
+        coverImage.onerror = function() {
+            this.src = "assets/images/cover_placeholder.jpg";
+        };
 
-        // Open book details when clicked
+        const bookSpine = document.createElement("div");
+        bookSpine.classList.add("book-spine");
+
+        bookElement.appendChild(bookSpine);
+        bookElement.appendChild(coverImage);
+
+        // Open the book detail modal.
         bookElement.addEventListener("click", function() {
-            window.location.href =
-                `book-detail.html?id=${encodeURIComponent(book.openlibrary_key)}`;
+            openBookModal(book);
         });
 
         booksContainer.appendChild(bookElement);
-
     });
 }
+
+// Load the user's custom shelves.
+async function loadCustomShelves() {
+
+    const token = localStorage.getItem("token");
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:3000/api/shelves",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message);
+        }
+
+        // Keep the Main Shelf option.
+        customShelfSelect.innerHTML = `
+            <option value="">Main Shelf</option>
+        `;
+
+        // Add custom shelves to the dropdown.
+        data.shelves.forEach(function(shelf) {
+
+            const option = document.createElement("option");
+
+            option.value = shelf.id;
+            option.textContent = shelf.name;
+
+            customShelfSelect.appendChild(option);
+        });
+
+    } catch (error) {
+
+        console.error("Error loading custom shelves:", error);
+    }
+}
+
+// Open the book detail modal.
+async function openBookModal(book) {
+
+    // Store the selected book.
+    editingBook = book;
+
+    // Display book information.
+    editBookInfo.hidden = false;
+
+    editBookTitle.textContent = book.title;
+    editBookAuthor.textContent = book.author || "Unknown Author";
+
+    editBookCover.src = book.cover_url || "assets/images/cover_placeholder.jpg";
+
+    editBookCover.onerror = function() {
+        this.src = "assets/images/cover_placeholder.jpg";
+    };
+
+    // Set current book status and rating.
+    statusInput.value = book.status;
+    ratingInput.value = book.rating ?? 0;
+
+    // Reset shelf selection.
+    customShelfSelect.value = "";
+
+    await loadCustomShelves();
+
+    // Show modal.
+    addBookModal.style.display = "flex";
+}
+
+// Close the book detail modal.
+closeBookModalButton.addEventListener("click", function() {
+
+    addBookModal.style.display = "none";
+
+    editingBook = null;
+    editBookInfo.hidden = true;
+});
+
+
 
 // Redirect to books page with the current shelf ID
 document.getElementById("add-shelf-book-btn")
@@ -169,3 +275,142 @@ document.getElementById("add-shelf-book-btn")
         window.location.href = `books.html?shelfId=${shelfId}`;
 
     });
+
+// Save book changes.
+addBookForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const token = localStorage.getItem("token");
+
+    if (!token || !editingBook) return;
+
+    const status = statusInput.value;
+    const rating = Number(ratingInput.value);
+    const selectedShelfId = customShelfSelect.value;
+
+    try {
+
+        // Update the book's status and rating in the main library.
+        const response = await fetch(
+            `http://localhost:3000/api/library/${encodeURIComponent(editingBook.openlibrary_key)}`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    status,
+                    rating
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message);
+        }
+
+        // Add the book to another custom shelf if selected.
+        if (
+            selectedShelfId &&
+            Number(selectedShelfId) !== shelfId
+        ) {
+
+            const shelfResponse = await fetch(
+                `http://localhost:3000/api/shelves/${selectedShelfId}/books`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        bookId: editingBook.id
+                    })
+                }
+            );
+
+            const shelfData = await shelfResponse.json();
+
+            if (!shelfResponse.ok) {
+                throw new Error(shelfData.message);
+            }
+        }
+
+        // Update the local book information.
+        editingBook.status = status;
+        editingBook.rating = rating;
+
+        addBookModal.style.display = "none";
+        editingBook = null;
+
+        await loadShelfBooks();
+
+        console.log("Book updated successfully!");
+
+    } catch (error) {
+
+        console.error("Error updating book:", error);
+        alert(error.message);
+    }
+});
+
+// Open the delete confirmation dialog.
+deleteBookButton.addEventListener("click", function() {
+
+    if (!editingBook) return;
+
+    deleteDialog.showModal();
+});
+
+// Cancel book removal.
+cancelDeleteButton.addEventListener("click", function() {
+
+    deleteDialog.close();
+});
+
+// Remove the book from the current shelf.
+confirmDeleteButton.addEventListener("click", async function() {
+
+    const token = localStorage.getItem("token");
+
+    if (!token || !editingBook) return;
+
+    try {
+
+        const response = await fetch(
+            `http://localhost:3000/api/shelves/${shelfId}/books/${editingBook.id}`,
+            {
+                method: "DELETE",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Could not remove book.");
+        }
+
+        // Close dialogs.
+        deleteDialog.close();
+        addBookModal.style.display = "none";
+
+        editingBook = null;
+
+        // Reload shelf books.
+        await loadShelfBooks();
+
+        console.log("Book removed from shelf successfully!");
+
+    } catch (error) {
+
+        console.error("Error removing book:", error);
+        alert(error.message);
+    }
+});

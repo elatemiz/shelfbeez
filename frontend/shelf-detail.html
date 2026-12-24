@@ -10,8 +10,9 @@
 
     <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/shelf-detail.css">
     <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/shelf-detail.css">
+    
     
 </head>
 
@@ -163,6 +164,88 @@
             
 
     </main>
+
+
+<!-- Book Detail Modal -->
+<div class="add-book-modal" id="add-book-modal">
+    <div class="add-book-modal-content">
+
+        <h2>Book Detail</h2>
+
+        <div id="edit-book-info" class="edit-book-info" hidden>
+            <img id="edit-book-cover" src="" alt="Book cover">
+
+            <div class="edit-book-details">
+                <h3 id="edit-book-title"></h3>
+                <p id="edit-book-author"></p>
+            </div>
+        </div>
+
+        <form id="add-book-form">
+
+            <div class="form-group">
+                <label for="book-status">Status</label>
+                <select id="book-status">
+                    <option value="want-to-read">Want to Read</option>
+                    <option value="reading">Reading</option>
+                    <option value="read">Read</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="book-rating">Rating</label>
+                <select id="book-rating">
+                    <option value="0">No rating</option>
+                    <option value="1">⭐</option>
+                    <option value="2">⭐⭐</option>
+                    <option value="3">⭐⭐⭐</option>
+                    <option value="4">⭐⭐⭐⭐</option>
+                    <option value="5">⭐⭐⭐⭐⭐</option>
+                </select>
+            </div>
+
+            <!-- Custom Shelf Selection -->
+            <div class="form-group">
+                <label for="custom-shelf-select">Add to a Shelf</label>
+                <select id="custom-shelf-select">
+                    <option value="">Main Shelf</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button" id="delete-book-btn" class="delete-book-btn">
+                  Remove from Shelf
+                </button>
+
+                <dialog id="delete-dialog">
+                    <p>Are you sure you want to delete this book?</p>
+
+                    <div class="dialog-actions">
+                        <button type="button" id="cancel-delete">Cancel</button>
+                        <button type="button" id="confirm-delete">Delete</button>
+                    </div>
+                </dialog>
+
+                <button
+                    type="button"
+                    id="close-book-modal"
+                    class="close-book-modal"
+                    aria-label="Close modal">
+                    &times;
+                </button>
+
+                <button type="submit" class="add-book-btn">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
 
 
     <!-- Scripts -->

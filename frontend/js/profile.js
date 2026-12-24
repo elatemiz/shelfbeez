@@ -8,6 +8,8 @@ if (!token) {
 
 let editingBookId = null;
 
+let editingBookInfo = false;
+
 let showAllActivities = false;
 
 // Store the books retrieved from the backend
@@ -73,6 +75,10 @@ const removeAvatarButton = document.querySelector("#remove-avatar-btn");
 
 
 const viewAllActivitiesLink = document.querySelector("#view-all-activities");
+
+const customShelfSelect = document.querySelector("#custom-shelf-select");
+
+let editingBookDatabaseId = null;
 
 async function loadProfile() {
     const token = localStorage.getItem("token");
@@ -413,6 +419,7 @@ addBookButton.addEventListener("click", function(){
 closeBookModalButton.addEventListener("click", function(){
     addBookModal.style.display = "none";
     editingBookId = null;
+    editingBookDatabaseId = null;
     editBookInfo.hidden = true;
     submitBookButton.textContent = "Save Changes";
 });
@@ -487,26 +494,25 @@ confirmDeleteButton.addEventListener("click", async function() {
     }
 });
 
-
 addBookForm.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
-    // Get the selected status and rating
     const status = statusInput.value;
     const rating = Number(ratingInput.value);
+    const selectedShelfId = customShelfSelect.value;
 
-    // Get the authentication token
     const token = localStorage.getItem("token");
 
-    // Check whether the user is logged in
-    if (!token || !editingBookId) {
+    // Check whether the user and book are valid.
+    if (!token || !editingBookId || !editingBookDatabaseId) {
         console.error("Token or book ID is missing.");
         return;
     }
 
     try {
 
-        // Send a PUT request to update the book
+        // Update the book's status and rating.
         const response = await fetch(
             `http://localhost:3000/api/library/${encodeURIComponent(editingBookId)}`,
             {
@@ -516,44 +522,67 @@ addBookForm.addEventListener("submit", async function(event) {
                     "Authorization": `Bearer ${token}`
                 },
                 body: JSON.stringify({
-                    status: status,
-                    rating: rating
+                    status,
+                    rating
                 })
             }
         );
 
         const data = await response.json();
 
-        // Handle API errors
         if (!response.ok) {
-            console.error("Update book error:", data.message);
-            alert(data.message);
-            return;
+            throw new Error(data.message);
         }
 
-        console.log("Book updated successfully:", data);
+        // Add the book to the selected custom shelf.
+        if (selectedShelfId) {
 
-        // Close the modal
+            const shelfResponse = await fetch(
+                `http://localhost:3000/api/shelves/${selectedShelfId}/books`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        bookId: editingBookDatabaseId
+                    })
+                }
+            );
+
+            const shelfData = await shelfResponse.json();
+
+            if (!shelfResponse.ok) {
+                throw new Error(shelfData.message);
+            }
+        }
+
+        console.log("Book updated successfully!");
+
+        // Close the modal.
         addBookModal.style.display = "none";
 
-        // Reset the editing state
+        // Reset the editing state.
         editingBookId = null;
-        editBookInfo.hidden = true;
+        editingBookDatabaseId = null;
+        editingBookInfo.hidden = true;
         submitBookButton.textContent = "Save Changes";
 
-        // Reload the library from the backend
+        // Reload the library and activities.
         await loadUserBooks();
-
-        // Refresh recent activities from the backend
         await loadUserActivities();
 
         console.log("Library and activities updated successfully.");
 
     } catch (error) {
-        console.error("Update book error:", error);
-        alert("Unable to connect to the server. Please try again.");
+
+        console.error("Save book error:", error);
+        alert(error.message);
     }
 });
+
+
 
 
 async function loadUserActivities() {
@@ -697,6 +726,7 @@ async function loadUserBooks() {
         // Convert backend book fields to the frontend book format
         libraryBooks = data.books.map(function(book) {
             return {
+                bookId: book.id,
                 id: book.openlibrary_key,
                 title: book.title,
                 author: book.author,
@@ -716,6 +746,50 @@ async function loadUserBooks() {
 
     } catch (error) {
         console.error("Error loading library:", error);
+    }
+}
+
+// Load the user's custom shelves.
+async function loadCustomShelves() {
+
+    const token = localStorage.getItem("token");
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:3000/api/shelves",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message);
+        }
+
+        // Keep the Main Shelf option.
+        customShelfSelect.innerHTML = `
+            <option value="">Main Shelf</option>
+        `;
+
+        // Add the user's custom shelves.
+        data.shelves.forEach(function(shelf) {
+
+            const option = document.createElement("option");
+
+            option.value = shelf.id;
+            option.textContent = shelf.name;
+
+            customShelfSelect.appendChild(option);
+        });
+
+    } catch (error) {
+
+        console.error("Error loading custom shelves:", error);
     }
 }
 
@@ -784,8 +858,10 @@ function renderBooks() {
 
 
 
-        bookElement.addEventListener("click", function() {
+        bookElement.addEventListener("click", async function() {
             editingBookId = book.id;
+
+            editingBookDatabaseId = book.bookId;
 
             modalTitle.textContent = "Book Detail";
 
@@ -812,6 +888,9 @@ function renderBooks() {
             // Load the current book's values.
             statusInput.value = book.status;
             ratingInput.value = book.rating;
+
+            await loadCustomShelves();
+            customShelfSelect.value = "";
 
             // Open the modal in edit mode.
             addBookModal.style.display = "flex";

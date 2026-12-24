@@ -121,17 +121,22 @@ async function getShelfBooks(userId, shelfId) {
     // Get all books inside the shelf.
     const [books] = await db.query(
         `SELECT
-            b.id,
-            b.openlibrary_key,
-            b.title,
-            b.author,
-            b.cover_url,
-            sb.added_at
-         FROM shelf_books sb
-         JOIN books b ON sb.book_id = b.id
-         WHERE sb.shelf_id = ?
-         ORDER BY sb.added_at DESC`,
-        [shelfId]
+        b.id,
+        b.openlibrary_key,
+        b.title,
+        b.author,
+        b.cover_url,
+        ub.status,
+        ub.rating,
+        sb.added_at
+     FROM shelf_books sb
+     JOIN books b ON sb.book_id = b.id
+     JOIN user_books ub
+        ON ub.book_id = b.id
+        AND ub.user_id = ?
+     WHERE sb.shelf_id = ?
+     ORDER BY sb.added_at DESC`,
+    [userId, shelfId] 
     );
 
     return books;

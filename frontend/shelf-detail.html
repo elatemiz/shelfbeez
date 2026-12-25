@@ -48,62 +48,46 @@
     </div>
 </header> 
 
+        <!-- Shelf Detail Page -->
+<main class="shelf-detail-page">
 
-    <!-- Shelf Detail Page -->
-    <main class="shelf-detail-page">
+    <!-- Back Navigation -->
+    <a href="profile.html" class="shelf-back-link">
+        <span class="back-arrow">←</span>
+        Back to Profile
+    </a>
 
-        <!-- Back Navigation -->
-        <a href="profile.html" class="shelf-back-link">
-            <span class="back-arrow">←</span>
-            Back to Profile
-        </a>
+    <!-- Shelf Introduction -->
+    <section class="shelf-intro">
 
+        <h1 id="shelf-detail-title">My Shelf</h1>
 
-        <!-- Shelf Introduction -->
-        <section class="shelf-intro">
+        <p id="shelf-detail-description">
+            A collection of favorite books and stories.
+        </p>
 
-                <h1 id="shelf-detail-title">
-                    My Shelf
-                </h1>
-            </div>
+        <span class="shelf-visibility" id="shelf-detail-visibility">
+            Public
+        </span>
 
+        <span class="shelf-book-count" id="shelf-detail-book-count">
+            0 books
+        </span>
 
-            <!-- Shelf Information -->
-            <div class="shelf-info">
+    </section>
 
-                <p id="shelf-detail-description">
-                    A collection of favorite books and stories.
-                </p>
+    <!-- Bookshelf Actions -->
+    <div class="library-header shelf-library-header">
+          
+        <div></div>
+        
+        <button type="button" class="add-book-btn" id="add-shelf-book-btn">
+            + Add Book
+        </button>
+    
+    </div>
 
-                <p id="shelf-detail-visibility"></p>
-
-                <div class="shelf-info-bottom">
-
-                    <span class="shelf-book-count" id="shelf-detail-book-count">
-                        0 books
-                    </span>
-                
-
-                <button
-                    type="button"
-                    class="add-book-btn"
-                    id="add-shelf-book-btn"
-                >
-                    + Add Book
-                </button>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-       
-
-           <!-- 
-     SHELF BOOKSHELF
-================================================== -->
+    <!-- Bookshelf -->
 
 <div class="profile-bookshelf-wrapper">
 
@@ -165,6 +149,7 @@
 
     </main>
 
+   
 
 <!-- Book Detail Modal -->
 <div class="add-book-modal" id="add-book-modal">

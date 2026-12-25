@@ -131,7 +131,7 @@ async function getShelfBooks(userId, shelfId) {
         sb.added_at
      FROM shelf_books sb
      JOIN books b ON sb.book_id = b.id
-     JOIN user_books ub
+     LEFT JOIN user_books ub
         ON ub.book_id = b.id
         AND ub.user_id = ?
      WHERE sb.shelf_id = ?

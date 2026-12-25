@@ -114,6 +114,13 @@ async function loadShelfBooks() {
 
         renderShelfBooks(data.books);
 
+        // Update the shelf book count.
+        const shelfBookCount = document.querySelector("#shelf-detail-book-count");
+
+        if (shelfBookCount) {
+        shelfBookCount.textContent = `${data.books.length} books`;
+        }
+
     } catch (error) {
         console.error("Error loading shelf books:", error);
     }

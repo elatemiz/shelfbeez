@@ -52,16 +52,28 @@
     <main class="community-page">
 
         <!-- Community Header -->
-        <section class="community-header">
-            <div class="container">
-                <p class="section-label">SHELFBEEZ COMMUNITY</p>
-                <h1>Find The Shelves That Inspire You</h1>
-                <p>
-                    Explore personalized shelves
-                    and expand your world of books with fellow readers.
-                </p>
-            </div>
-        </section>
+<section class="community-header">
+    <div class="container">
+
+        <p class="section-label">SHELFBEEZ COMMUNITY</p>
+
+        <h1>
+            A World of Books,
+            <span>Shared by Readers.</span>
+        </h1>
+
+        <p class="community-description">
+            Discover beautiful bookshelves, find your next read,
+            and get inspired by fellow book lovers.
+        </p>
+
+        <a href="#discover-content" class="explore-community-btn">
+            Explore Shelves
+            <i data-lucide="arrow-down"></i>
+        </a>
+
+    </div>
+</section>
 
 
         <!-- Community Tabs and Content -->
@@ -71,12 +83,15 @@
                 <div class="community-tabs">
                     <button class="community-tab active"
                             data-tab="discover">
+                            <i data-lucide="compass"></i>
                         Discover
                     </button>
 
                     <button class="community-tab"
                             data-tab="following">
+                            <i data-lucide="users"></i>
                         Following
+                        <span class="coming-soon-badge">Coming Soon</span>
                     </button>
                 </div>
 
@@ -132,10 +147,10 @@
         </div>
     </footer>
 
-
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script src="js/main.js"></script>
     <script src="js/community.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    
 
 </body>
 </html>

@@ -47,12 +47,13 @@
     width: 100%;
     text-align: center;
 
-    margin: 35px auto 45px;
+    margin: 35px auto 25px;
+   
 }
 
 #shelf-detail-title {
     font-family: "Fraunces", serif;
-    font-size: 32px;
+    font-size: 33px;
     color: var(--primary);
 
     margin: 0 0 12px;
@@ -86,7 +87,7 @@
     display: flex;
     justify-content: flex-end;
 
-    margin: 0 auto 15px;
+    margin: -20 auto 15px;
 }
 
 .shelf-book-count {

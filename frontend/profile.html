@@ -44,56 +44,74 @@
 
 <main class="profile-page">
 
+       <!-- Profile Header -->
+<section class="profile-header">
 
-    <section class="profile-header">
+    <!-- Edit Profile Button -->
+    <button class="edit-profile-btn" id="edit-profile-btn">
+        <i data-lucide="pencil"></i>
+        <span>Edit</span>
+    </button>
 
-        <div class="profile-info">
+    <!-- Centered Profile Information -->
+    <div class="profile-info">
 
-            <div class="profile-avatar">
-                <img src="assets/images/profile_placeholder.png"
+        <!-- Profile Avatar -->
+        <div class="profile-avatar">
+
+            <img
+                src="assets/images/profile_placeholder.png"
                 alt="Profile Avatar"
-                id="profile-avatar-img";
+                id="profile-avatar-img"
             >
+
             <button
-                 type="button";
-                 class="change-avatar-btn";
-                 id="change-avatar-btn";
-                 aria-label="Change profile picture";
+                type="button"
+                class="change-avatar-btn"
+                id="change-avatar-btn"
+                aria-label="Change profile picture"
             >
                 📷
             </button>
-         </div>
 
-            <div class="profile-details">
-                <h1 class="profile-username" id="profile-name">name</h1>
+        </div>
 
-                <p id="profile-username" class="profile-handle">
-                </p>
+        <!-- Profile Details -->
+        <div class="profile-details">
 
-                <p class="profile-bio" id="profile-bio">
-                    Books, stories and little moments.
-                </p>
+            <h1 class="profile-username" id="profile-name">
+                name
+            </h1>
 
-                <div class="profile-stats">
-                    <div class="profile-stat">
-                        <span class="stat-number" id="books-count">0</span>
-                        <span class="stat-label">Books</span>
-                    </div>
-                    
-                    <div class="profile-stat">
-                        <span class="stat-number" id="shelves-count">0</span>
-                        <span class="stat-label">Shelves</span>
-                    </div>
+            <p id="profile-username" class="profile-handle"></p>
+
+            <p class="profile-bio" id="profile-bio">
+                Books, stories and little moments.
+            </p>
+
+            <!-- Profile Statistics -->
+            <div class="profile-stats">
+
+                <div class="profile-stat">
+                    <i data-lucide="book-open"></i>
+                    <span class="stat-number" id="books-count">0</span>
+                    <span class="stat-label">Books</span>
                 </div>
+
+                <div class="profile-stat">
+                    <i data-lucide="library"></i>
+                    <span class="stat-number" id="shelves-count">0</span>
+                    <span class="stat-label">Shelves</span>
+                </div>
+
             </div>
 
         </div>
 
-        <button class="edit-profile-btn" id="edit-profile-btn">
-            Edit Profile
-        </button>
+    </div>
 
-    </section>
+</section>
+    
 
     <div class="add-book-modal" id="add-book-modal">
         <div class="add-book-modal-content">
